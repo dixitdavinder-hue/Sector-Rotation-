@@ -1,5 +1,5 @@
 {
- "cash": 133706.57525933848,
+ "cash": 75201.65897933848,
  "start_capital": 500000,
  "positions": {
   "CUPID": {
@@ -82,33 +82,31 @@
    "industry": "Construction",
    "rule": "ema50",
    "setup": "pivot"
+  },
+  "SYRMA": {
+   "qty": 38,
+   "entry": 1536.53,
+   "stop": 1406.97,
+   "entry_date": "2026-11-30",
+   "industry": "Capital Goods",
+   "rule": "sma50",
+   "setup": "vcp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "SYRMA",
-   "stop": 1406.98,
-   "est_price": 1536.53,
-   "est_qty": 38,
-   "industry": "Capital Goods",
-   "info": "RS 6.1%, VCP 23.2/16.7/7.4%",
-   "rule": "sma50",
-   "setup": "vcp",
-   "type": "stop",
-   "level": 1536.53,
-   "atr": 64.78
-  },
-  {
-   "symbol": "LAURUSLABS",
-   "stop": 2204.4,
-   "est_price": 2505.0,
-   "est_qty": 16,
-   "industry": "Healthcare",
-   "info": "RS 42.3%",
+   "symbol": "SANSERA",
+   "stop": 4400.88,
+   "est_price": 4871.1,
+   "est_qty": 10,
+   "industry": "Automobile and Auto Components",
+   "info": "RS 29.5%",
    "rule": "ema50",
    "setup": "pivot"
   }
  ],
- "pending_sells": {},
- "last_date": "2026-11-27"
+ "pending_sells": {
+  "KARURVYSYA": "close < 50 EMA"
+ },
+ "last_date": "2026-11-30"
 }

@@ -1,0 +1,5 @@
+book,action,symbol,qty,stop,note
+pivot,SELL,KARURVYSYA,103,,close < 50 EMA
+pivot,BUY,SANSERA,10,4400.88,skip if it opens at/below 4400.88
+positional,BUY,FEDERALBNK,111,332.29,skip if it opens at/below 332.29
+wedgepop,BUY,SONACOMS,45,842.52,skip if it opens at/below 842.52
