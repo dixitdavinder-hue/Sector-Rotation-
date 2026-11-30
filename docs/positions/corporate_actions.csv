@@ -1,0 +1,3 @@
+symbol,date,ratio
+# ratio = new shares per old share: 1:1 bonus = 2, 1:2 bonus = 1.5, split 10->2 = 5
+TECHM,2026-11-30,2
