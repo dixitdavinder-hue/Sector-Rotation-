@@ -20,6 +20,10 @@ Rules applied by the ledger (same as the backtest)
   - Exit: stop loss (fixed at entry, sold at the stop or at the open if it gaps below),
     or a close below the 50-day EMA -> sell at the next open.
   - Ledger cost: 0.2% per side.
+  - Bonus / split: on the ex-date the position is adjusted (qty x ratio, entry and stop / ratio) BEFORE
+    the stop check, and old prices are back-adjusted, so a bonus never shows up as a stop loss.
+    Events come from <dir>/corporate_actions.csv (symbol,date,ratio  e.g. TECHM,2026-11-30,2 for 1:1 bonus),
+    from Yahoo's split list, and from a gap check (open ~ 1/2, 1/3, 2/3 ... of the last close).
 If you skip a day, fills, stops and 50-EMA exits are caught up from the price data,
 but that day's NEW signals are missed (the app only shows today's list).
 
@@ -48,6 +52,103 @@ DIR = "paper"
 COST, RISK, MAXPOS, POSCAP, MAXIND = 0.002, 0.01, 10, 0.15, 3
 BOOKS = {"pivot": "Pivot breakout + VCP", "positional": "Positional", "wedgepop": "Wedge Pop"}
 DEFAULT_RULE = {"pivot": "ema50", "positional": "ema50", "wedgepop": "wedge"}
+CA_FILE = "corporate_actions.csv"
+RATIOS = (2, 3, 4, 5, 10, 1.5, 1.25, 4 / 3)          # 1:1, 1:2 bonus, 1->2 split ... (new shares per old share)
+EVENTS = {}                                           # symbol -> [(Timestamp ex-date, ratio)]
+NOTES = []
+
+
+def _near(dt, lst):
+    return any(abs((dt - x).days) <= 3 for x, _ in lst)
+
+
+def find_events(P, symbols, entries=()):
+    """Bonus/split ex-dates for the symbols we hold: manual file, then Yahoo, then a price-gap check."""
+    ev = {}
+    f = os.path.join(DIR, CA_FILE)
+    if os.path.exists(f):
+        for r in pd.read_csv(f, comment="#").itertuples():
+            ev.setdefault(str(r.symbol).strip().upper(), []).append((pd.Timestamp(r.date), float(r.ratio)))
+    first = P["Close"].index[0]
+    try:
+        import yfinance as yf
+        for s in symbols:
+            try:
+                sp = yf.Ticker(s + ".NS").splits
+            except Exception:
+                continue
+            for dt, r in sp.items():
+                dt = pd.Timestamp(dt)
+                dt = (dt.tz_localize(None) if dt.tzinfo else dt).normalize()
+                if dt >= first and r > 0 and abs(r - 1) > 1e-6 and not _near(dt, ev.get(s, [])):
+                    ev.setdefault(s, []).append((dt, float(r)))
+    except Exception as e:  # noqa: BLE001
+        print(f"  split lookup skipped: {e}")
+    for s in symbols:                                  # Yahoo late? catch the raw gap
+        if s not in P["Close"]:
+            continue
+        c = P["Close"][s].dropna()
+        g = (P["Open"][s].reindex(c.index) / c.shift(1)).iloc[-60:]
+        for dt, x in g.items():
+            if np.isnan(x) or x > 0.82 or _near(dt, ev.get(s, [])):
+                continue
+            r = min(RATIOS, key=lambda q: abs(x * q - 1))
+            if abs(x * r - 1) < 0.06:
+                ev.setdefault(s, []).append((dt, float(r)))
+                NOTES.append(f"{s}: price gap on {dt.date()} looks like a bonus/split 1->{r:g} - adjusted. "
+                             f"If wrong, add a line to {DIR}/{CA_FILE} with the real ratio (1 = no event).")
+    for s, entry, edate, last in entries:              # old prices already adjusted, event not listed
+        if s not in P["Open"] or not last:
+            continue
+        op = P["Open"][s].get(pd.Timestamp(edate), np.nan)
+        later = P["Close"].index[P["Close"].index > pd.Timestamp(last)]
+        if np.isnan(op) or not len(later):
+            continue
+        r = min(RATIOS, key=lambda q: abs(entry / op / q - 1))
+        if abs(entry / op / r - 1) < 0.06 and not any(pd.Timestamp(edate) < x for x, _ in ev.get(s, [])):
+            ev.setdefault(s, []).append((later[0], float(r)))
+            NOTES.append(f"{s}: entry {entry} vs adjusted price {op:.2f} -> bonus/split 1->{r:g} assumed. "
+                         f"Check, and put the real ex-date in {DIR}/{CA_FILE}.")
+    for s in ev:
+        ev[s] = sorted((d, r) for d, r in ev[s] if abs(r - 1) > 1e-6)
+    return ev
+
+
+def back_adjust(P, ev):
+    """If Yahoo has not adjusted old prices yet (gap still in the data), divide prices before the ex-date."""
+    for s, lst in ev.items():
+        if s not in P["Close"]:
+            continue
+        for dt, r in lst:
+            c = P["Close"][s].dropna()
+            before, on = c[c.index < dt], P["Open"][s].loc[P["Open"].index >= dt].dropna()
+            if not len(before) or not len(on):
+                continue
+            if abs(on.iloc[0] * r / before.iloc[-1] - 1) < 0.15:      # gap present -> not adjusted yet
+                m = P["Close"].index < dt
+                for k in ("Open", "High", "Low", "Close"):
+                    P[k].loc[m, s] = P[k].loc[m, s] / r
+
+
+def apply_events(name, b, d, notes):
+    """On/after the ex-date: qty x r, entry/stop / r for positions bought before it; pending orders too."""
+    tag = str(d.date())
+    for s, p in b["positions"].items():
+        for dt, r in EVENTS.get(s, []):
+            key = str(dt.date())
+            if dt <= d and pd.Timestamp(p["entry_date"]) < dt and key not in p.get("ca", []):
+                p["qty"] = int(round(p["qty"] * r))
+                p["entry"] = round(p["entry"] / r, 2)
+                p["stop"] = round(p["stop"] / r, 2)
+                p.setdefault("ca", []).append(key)
+                notes.append(f"{name}: {s} bonus/split 1->{r:g} on {key}: now {p['qty']} @ {p['entry']}, stop {p['stop']}")
+    for o in b["pending_buys"]:
+        for dt, r in EVENTS.get(o["symbol"], []):
+            if str(dt.date()) == tag:
+                for k in ("stop", "est_price", "level", "atr"):
+                    if k in o:
+                        o[k] = round(o[k] / r, 2)
+                o["est_qty"] = int(o["est_qty"] * r)
 
 
 def get_data():
@@ -65,6 +166,17 @@ def get_data():
         sys.exit("Strategy screen failed (too little data). Try again later.")
     data = cache["d"]
     P = {k: pd.DataFrame({s: d[k] for s, d in data.items()}).sort_index() for k in ("Open", "High", "Low", "Close")}
+    held, entries = set(), []
+    for name in BOOKS:
+        f = os.path.join(DIR, f"{name}.json")
+        if os.path.exists(f):
+            with open(f) as fh:
+                bk = json.load(fh)
+            held |= set(bk["positions"]) | {o["symbol"] for o in bk["pending_buys"]}
+            entries += [(s, p["entry"], p["entry_date"], bk["last_date"]) for s, p in bk["positions"].items()]
+    EVENTS.clear()
+    EVENTS.update(find_events(P, sorted(held), entries))
+    back_adjust(P, EVENTS)
     P["EMA50"] = P["Close"].ewm(span=50, adjust=False).mean()
     P["EMA10"] = P["Close"].ewm(span=10, adjust=False).mean()
     P["EMA20"] = P["Close"].ewm(span=20, adjust=False).mean()
@@ -126,6 +238,7 @@ def append(path, rows):
 def step(name, b, P, d, trades, notes):
     """Fills at d's open, stops during d, 50-EMA exit signals at d's close."""
     tag = str(d.date())
+    apply_events(name, b, d, notes)
 
     def sell(s, price, why):
         p = b["positions"].pop(s)
@@ -331,7 +444,7 @@ def main():
              "wedgepop": [dict(x, always=True, rule="wedge", kind="wp") for x in strat.get("wp", [])]}
     on = {"pivot": strat["pivotOn"], "positional": strat["posOn"], "wedgepop": True}
     caps = {"pivot": a.capital_pivot, "positional": a.capital_pos, "wedgepop": a.capital_wedge}
-    books, notes, trades = {}, [], []
+    books, notes, trades = {}, NOTES, []
     for name in BOOKS:
         b = load(name, caps[name])
         if b["last_date"] == str(d.date()):
