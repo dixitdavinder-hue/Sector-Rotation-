@@ -52,11 +52,14 @@
    "industry": "Automobile and Auto Components"
   },
   "TECHM": {
-   "qty": 20,
-   "entry": 1814.0,
-   "stop": 1569.04,
+   "qty": 40,
+   "entry": 907.0,
+   "stop": 784.52,
    "entry_date": "2026-11-05",
-   "industry": "Information Technology"
+   "industry": "Information Technology",
+   "ca": [
+    "2026-11-30"
+   ]
   },
   "TVSMOTOR": {
    "qty": 8,
@@ -75,5 +78,5 @@
  },
  "pending_buys": [],
  "pending_sells": {},
- "last_date": "2026-11-27"
+ "last_date": "2026-11-30"
 }

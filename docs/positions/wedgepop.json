@@ -1,5 +1,5 @@
 {
- "cash": 207.77213919073256,
+ "cash": 4158.747139190731,
  "start_capital": 500000,
  "positions": {
   "GESHIP": {
@@ -17,15 +17,6 @@
    "stop": 1388.03,
    "entry_date": "2026-11-17",
    "industry": "Healthcare",
-   "rule": "wedge",
-   "setup": "wp"
-  },
-  "PWL": {
-   "qty": 377,
-   "entry": 139.2,
-   "stop": 126.0,
-   "entry_date": "2026-11-20",
-   "industry": "Consumer Services",
    "rule": "wedge",
    "setup": "wp"
   },
@@ -57,13 +48,16 @@
    "setup": "wp"
   },
   "TECHM": {
-   "qty": 41,
-   "entry": 1800.3,
-   "stop": 1690.01,
+   "qty": 82,
+   "entry": 900.15,
+   "stop": 845.0,
    "entry_date": "2026-11-25",
    "industry": "Information Technology",
    "rule": "wedge",
-   "setup": "wp"
+   "setup": "wp",
+   "ca": [
+    "2026-11-30"
+   ]
   },
   "ACMESOLAR": {
    "qty": 58,
@@ -73,22 +67,39 @@
    "industry": "Power",
    "rule": "wedge",
    "setup": "wp"
+  },
+  "HAL": {
+   "qty": 9,
+   "entry": 5090.0,
+   "stop": 4718.69,
+   "entry_date": "2026-11-30",
+   "industry": "Capital Goods",
+   "rule": "wedge",
+   "setup": "wp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "HAL",
-   "stop": 4718.69,
-   "est_price": 5074.0,
-   "est_qty": 9,
-   "industry": "Capital Goods",
+   "symbol": "SONACOMS",
+   "stop": 842.52,
+   "est_price": 918.9,
+   "est_qty": 4,
+   "industry": "Automobile and Auto Components",
+   "info": "RS 18.0%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  },
+  {
+   "symbol": "NHPC",
+   "stop": 74.48,
+   "est_price": 79.47,
+   "est_qty": 5,
+   "industry": "Power",
    "info": "RS 6.7%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
  ],
- "pending_sells": {
-  "PWL": "close < 10 & 20 EMA"
- },
- "last_date": "2026-11-27"
+ "pending_sells": {},
+ "last_date": "2026-11-30"
 }
