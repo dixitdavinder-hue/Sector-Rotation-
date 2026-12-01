@@ -1,3 +1,1 @@
 book,action,symbol,qty,stop,note
-pivot,SELL,SYRMA,38,,close < 50 SMA
-pivot,BUY,GLAND,16,3192.66,skip if it opens at/below 3192.66

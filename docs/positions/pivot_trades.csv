@@ -1,1 +1,2 @@
 book,symbol,entry_date,exit_date,qty,entry,exit,pnl,ret_pct,reason
+pivot,KARURVYSYA,2026-11-18,2026-12-01,103,394.2,354.45,-4248,-10.08,close < 50 EMA
