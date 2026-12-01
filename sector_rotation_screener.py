@@ -127,6 +127,19 @@ SCAN_SIGNALS = ("OUTPERFORMING", "LIKELY", "Watch", "Re-accelerating")
 
 
 # ----------------------------------------------------------------------------- data
+def drop_live_bar(df):
+    """Yahoo gives a half-day bar while NSE is open. Drop today's row before 15:45 IST
+    so a run during market hours never treats an intraday price as the close."""
+    import datetime as dt
+    now = dt.datetime.utcnow() + dt.timedelta(hours=5, minutes=30)
+    if len(df) and now.weekday() < 5 and (now.hour, now.minute) < (15, 45):
+        last = pd.Timestamp(df.index[-1])
+        last = last.tz_localize(None) if last.tzinfo else last
+        if last.normalize() == pd.Timestamp(now.date()):
+            return df.iloc[:-1]
+    return df
+
+
 def fetch_prices(period="2y"):
     import yfinance as yf
 
@@ -139,6 +152,7 @@ def fetch_prices(period="2y"):
     name_of = {BENCHMARK[1]: BENCHMARK[0], **{v: k for k, v in SECTORS.items()}}
     close = close.rename(columns=name_of)
     close = close.dropna(axis=1, how="all").ffill()
+    close = drop_live_bar(close)
 
     missing = [k for k in SECTORS if k not in close.columns]
     if missing:
@@ -282,6 +296,7 @@ def fetch_stocks(symbols, period="2y"):
         except KeyError:
             continue
         df = df.dropna(subset=["Close"])
+        df = drop_live_bar(df)
         if len(df) >= 210:
             out[sym] = df
     skipped = [s for s in symbols if s not in out]
