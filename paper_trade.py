@@ -157,8 +157,9 @@ def get_data():
     orig = S.fetch_stocks
 
     def keep(symbols, period="2y"):
-        cache["d"] = orig(symbols, period)
-        return cache["d"]
+        res = orig(symbols, period)
+        cache.setdefault("d", res)            # keep the first call (Nifty 500); later calls are the extra RS-rating stocks
+        return res
     S.fetch_stocks = keep
     strat = S.strategy_signals()
     S.fetch_stocks = orig
