@@ -424,6 +424,67 @@ def write_json(P, books, strat, d):
         json.dump(out, fh, default=lambda x: x.item() if hasattr(x, "item") else str(x), allow_nan=False)
 
 
+def regime(strat):
+    """Same 5 checks as the app's Market regime card -> (exposure %, checks passed, checks counted)."""
+    b, m, h = strat.get("breadth", {}), (strat.get("mkt") or [{}])[-1], strat.get("mhead") or {}
+    ck = [b.get("p20", 0) >= 50, (m.get("p50", b.get("p50", 0)) or 0) >= 50, b.get("p200", 0) >= 50,
+          None if h.get("n50") is None else h["n50"] > 0, None if m.get("h1") is None else m["h1"] > m["l1"]]
+    v = [c for c in ck if c is not None]
+    f = sum(v) / len(v) if v else 0
+    exp = 100 if f >= 1 else 75 if f >= 0.75 else 50 if f >= 0.5 else 25 if f >= 0.25 else 0
+    return exp, sum(v), len(v)
+
+
+def telegram(P, books, strat, d, trades, notes):
+    """Daily summary to Telegram. Needs repo secrets TELEGRAM_TOKEN and TELEGRAM_CHAT_ID (skipped if missing)."""
+    tok, chat = os.environ.get("TELEGRAM_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not tok or not chat:
+        print("telegram: secrets not set, skipped")
+        return
+    import html
+    import requests
+    e = html.escape
+    inr = lambda x: f"{x:,.0f}"
+    tot = sum(equity(P, b, d) for b in books.values()); cap = sum(b["start_capital"] for b in books.values())
+    exp, sc, n = regime(strat)
+    m = (strat.get("mkt") or [{}])[-1]
+    reads = ("Broad strength", "Healthy, improving", "Mixed", "Soft", "Broad weakness")
+    L = [f"📊 <b>QuantDix · {d:%d %b %Y} close</b>",
+         f"Portfolio ₹{inr(tot)} ({(tot / cap - 1) * 100:+.1f}%)",
+         f"Market: {reads[m['r']] if 'r' in m else '–'} · regime {sc}/{n} → <b>{exp}% invested</b>"]
+    today = [t for t in trades if t["exit_date"] == str(d.date())]
+    if today:
+        L.append("\n<b>Aaj bika</b>")
+        L += [f"{'⛔' if t['reason'] == 'stop loss' else '🔴'} {e(t['symbol'])} ({BOOKS[t['book']]}) {t['ret_pct']:+.1f}% · ₹{t['pnl']:+,} · {e(t['reason'])}"
+              for t in today]
+    sells = [(nm, s, why) for nm, b in books.items() for s, why in b["pending_sells"].items()]
+    buys = [(nm, o) for nm, b in books.items() for o in b["pending_buys"]]
+    if sells or buys:
+        L.append("\n<b>Kal open par</b>")
+        L += [f"🔴 SELL {e(s)} ({BOOKS[nm]}) · {e(why)}" for nm, s, why in sells]
+        L += [f"🟢 BUY {e(o['symbol'])} ({BOOKS[nm]}) ~{o['est_qty']} · close ₹{o['est_price']:,} · SL ₹{o['stop']:,}"
+              + (f" · buy-stop ₹{o['level']:,}" if o.get("type") == "stop" else "") for nm, o in buys]
+    else:
+        L.append("\nKal koi order nahi.")
+    near = []
+    for nm, b in books.items():
+        for s, p in b["positions"].items():
+            cl = last_close(P, s, d)
+            if not np.isnan(cl) and cl > p["stop"] and (cl - p["stop"]) / cl < 0.03:
+                near.append(f"{e(s)} ({BOOKS[nm]}) ₹{cl:,.2f} · SL ₹{p['stop']:,}")
+    if near:
+        L.append("\n⚠️ <b>Stop ke 3% andar</b>"); L += near
+    if notes:
+        L.append("\nℹ️ " + "\nℹ️ ".join(e(x) for x in notes[:6]))
+    L.append("\nModel portfolio · investment advice nahi")
+    try:
+        r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=30,
+                          data={"chat_id": chat, "text": "\n".join(L), "parse_mode": "HTML", "disable_web_page_preview": "true"})
+        print("telegram:", r.status_code, r.text[:120] if r.status_code != 200 else "sent")
+    except Exception as ex:  # noqa: BLE001
+        print(f"telegram failed: {ex}")
+
+
 def main():
     global DIR
     ap = argparse.ArgumentParser()
@@ -446,6 +507,7 @@ def main():
     on = {"pivot": strat["pivotOn"], "positional": strat["posOn"], "wedgepop": True}
     caps = {"pivot": a.capital_pivot, "positional": a.capital_pos, "wedgepop": a.capital_wedge}
     books, notes, trades = {}, NOTES, []
+    stepped = False
     for name in BOOKS:
         b = load(name, caps[name])
         if b["last_date"] == str(d.date()):
@@ -454,6 +516,7 @@ def main():
             continue
         todo = dates[dates > pd.Timestamp(b["last_date"])] if b["last_date"] else dates[-1:]
         for dd in todo:
+            stepped = True
             step(name, b, P, dd, trades, notes)
             append(os.path.join(DIR, f"{name}_equity.csv"),
                    [dict(date=str(dd.date()), equity=round(equity(P, b, dd)), cash=round(b["cash"]),
@@ -464,6 +527,8 @@ def main():
         books[name] = b
     report(P, books, strat, d, notes)
     write_json(P, books, strat, d)
+    if stepped or os.environ.get("TELEGRAM_FORCE") == "1":
+        telegram(P, books, strat, d, trades, notes)
 
 
 if __name__ == "__main__":

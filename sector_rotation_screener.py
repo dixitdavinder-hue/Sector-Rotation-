@@ -914,6 +914,34 @@ function setupTag(s){
 }
 function ring(v,c="var(--accent)"){return `<div class="score" style="--v:${v};--c:${c}"><span>${Math.round(v)}</span></div>`}
 
+/* ---------- MARKET REGIME + EXPOSURE ---------- */
+function regime(){
+  const S=D.strat; if(!S||!S.breadth) return null;
+  const last=(S.mkt||[]).at(-1)||{}, H=S.mhead||{}, B=S.breadth;
+  const ck=[
+    ["20 DMA ke upar ≥ 50% stocks", B.p20>=50, `${fmt(B.p20,0)}%`],
+    ["50 DMA ke upar ≥ 50% stocks", last.p50!=null?last.p50>=50:B.p50>=50, `${last.p50!=null?last.p50:fmt(B.p50,0)}%`],
+    ["200 DMA ke upar ≥ 50% stocks", B.p200>=50, `${fmt(B.p200,0)}%`],
+    ["Nifty apne 50 DMA ke upar", H.n50!=null?H.n50>0:null, H.n50!=null?`${sgn(H.n50,1)}%`:"–"],
+    ["1M naye high > naye low", last.h1!=null?last.h1>last.l1:null, last.h1!=null?`${last.h1} / ${last.l1}`:"–"]];
+  const valid=ck.filter(c=>c[1]!=null), sc=valid.filter(c=>c[1]).length, n=valid.length;
+  const f=n?sc/n:0;
+  const exp=f>=1?100:f>=0.75?75:f>=0.5?50:f>=0.25?25:0;
+  const txt=exp===100?"Poora invested raho":exp===75?"Zyadatar invested":exp===50?"Aadha invested, sirf achhe setup":exp===25?"Kam exposure, naye trade chhote":"Cash mein raho, naye trade nahi";
+  return {ck,sc,n,exp,txt};
+}
+function regimeCard(){
+  const R=regime(); if(!R) return "";
+  const col=R.exp>=75?"var(--lead)":R.exp>=50?"var(--weak)":"var(--lag)";
+  return `<div class="card" style="border-left:5px solid ${col}">
+    <div class="row"><div class="grow"><div class="s">Market regime · kitna paisa lagayein</div>
+      <div class="t" style="font-size:20px;margin-top:2px">${R.txt}</div></div>
+      <div style="text-align:right"><div class="big" style="color:${col}">${R.exp}%</div><div class="s">${R.sc}/${R.n} ✓</div></div></div>
+    <div style="margin-top:8px">${R.ck.map(c=>`<div class="row s" style="padding:3px 0"><span style="width:20px">${c[1]==null?"–":c[1]?"✅":"❌"}</span><span class="grow">${c[0]}</span><b>${c[2]}</b></div>`).join("")}</div>
+    <div class="s" style="margin-top:6px">Exposure = jitni shartein poori, utna capital trading mein (5/5 = 100%, 4 = 75%, 3 = 50%, 2 = 25%, 0–1 = cash). Ye niyam ka hisaab hai, iska alag backtest nahi hua. Positions tab mein abhi ka risk dekhein.</div>
+  </div>`;
+}
+
 /* ---------- MARKET STRENGTH ---------- */
 const MKL=["Broad strength","Healthy, improving","Mixed","Soft","Broad weakness"];
 const MKC=["var(--lead)","#8fd3a8","var(--weak)","#f2a08a","var(--lag)"];
@@ -1033,6 +1061,7 @@ function home(){
       <div style="font-size:20px;font-weight:800;margin:4px 0 2px">${out.length} sector${out.length==1?"":"s"} beating Nifty</div>
       <div class="s">${early.length} turning up early · ${watch.length} on watch</div>
     </div>
+    ${regimeCard()}
     ${D.strat?`<div class="card tap" onclick="show('signals')"><div class="row"><div class="grow"><div class="t">Aaj ke signals</div>
       <div class="s">Breadth: 200 DMA ${fmt(D.strat.breadth.p200,0)}% · 20 DMA ${fmt(D.strat.breadth.p20,0)}% · ${D.strat.pivot.length} pivot · ${D.strat.pos.length} positional</div></div>
       <span class="on-pill ${D.strat.pivotOn?'g':'r'}">Pivot ${D.strat.pivotOn?'ON':'OFF'}</span>
@@ -1346,6 +1375,45 @@ function myLine(price,stop,label){
   return m.q>0?`<div class="s" style="margin-top:6px;color:var(--accent)">${label}: <b>${m.q} qty</b> · ₹${fmt(m.amt,0)} lagega · risk ₹${fmt(m.risk,0)}</div>`
              :`<div class="s" style="margin-top:6px;color:var(--neg)">${label}: capital kam hai, 1 share bhi rule mein nahi aata</div>`;
 }
+function heatCard(P){
+  const rows=P.books.map(b=>{const risk=b.open.reduce((a,p)=>a+p.qty*Math.max(0,p.now-p.stop),0);
+      const val=b.open.reduce((a,p)=>a+p.qty*p.now,0); return {b,risk,val,pct:b.equity?risk/b.equity*100:0,inv:b.equity?val/b.equity*100:0}});
+  const tr=rows.reduce((a,r)=>a+r.risk,0), te=P.total.equity||1, tv=rows.reduce((a,r)=>a+r.val,0);
+  const ind={}; P.books.forEach(b=>b.open.forEach(p=>{const k=p.ind||"Other"; ind[k]=(ind[k]||0)+p.qty*p.now;}));
+  const top=Object.entries(ind).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const near=P.books.flatMap(b=>b.open.filter(p=>p.now>p.stop&&(p.now-p.stop)/p.now<0.03).map(p=>`${p.s} (${b.label})`));
+  const dup={}; P.books.forEach(b=>b.open.forEach(p=>{dup[p.s]=(dup[p.s]||0)+1})); const dups=Object.keys(dup).filter(k=>dup[k]>1);
+  const hp=tr/te*100, warn=[];
+  if(hp>10) warn.push(`Kul open risk ${fmt(hp,1)}% hai: plan 10% tak ka hai (10 trade × 1%). Naye trade chhote rakhein, ya kuch profit lock karein.`);
+  top.forEach(([k,v])=>{if(v/te*100>25) warn.push(`${esc(k)} mein ${fmt(v/te*100,0)}% paisa: ek hi industry mein bahut zyada.`)});
+  if(dups.length) warn.push(`Ek se zyada book mein: ${dups.map(esc).join(", ")}. Asli risk double hai.`);
+  if(near.length) warn.push(`Stop ke 3% andar: ${near.map(esc).join(", ")}`);
+  return `<div class="card"><div class="row"><div class="grow"><div class="t">Portfolio heat (risk)</div>
+      <div class="s">Agar saare stop aaj lag jaayein to kitna jaayega</div></div>
+      <div style="text-align:right"><div class="big ${hp>10?'neg':''}">${fmt(hp,1)}%</div><div class="s">₹${fmt(tr,0)}</div></div></div>
+    <div class="pgrid">${rows.map(r=>`<div><span>${esc(r.b.label)}</span><b>${fmt(r.pct,1)}% risk</b><span>${fmt(r.inv,0)}% laga hai</span></div>`).join("")}
+      <div><span>Kul laga hua</span><b>${fmt(tv/te*100,0)}%</b><span>cash ${fmt(100-tv/te*100,0)}%</span></div></div>
+    <div class="s" style="margin:10px 0 4px">Industry ke hisaab se paisa (kul equity ka %)</div>
+    ${top.map(([k,v])=>{const p=v/te*100; return `<div class="row s" style="gap:8px;padding:3px 0"><span class="grow">${esc(k)}</span>
+      <div class="gbar" style="width:45%"><i style="width:${Math.min(100,p*2)}%;background:${p>25?'var(--lag)':'var(--accent)'}"></i></div><b style="width:42px;text-align:right">${fmt(p,0)}%</b></div>`}).join("")}
+    ${warn.length?`<div style="margin-top:10px">${warn.map(w=>`<div class="s" style="color:var(--neg);padding:2px 0">⚠️ ${w}</div>`).join("")}</div>`:`<div class="s" style="margin-top:10px;color:var(--pos)">✅ Risk theek hai: 10% se kam, aur koi industry 25% se zyada nahi.</div>`}
+  </div>`;
+}
+let SZ={entry:"",stop:""};
+function sizerCard(){
+  const e=+SZ.entry, st=+SZ.stop, ok=e>0&&st>0&&st<e;
+  const m=ok?myQty(e,st):null;
+  const inp=(id,lab,v)=>`<div><span>${lab}</span><input id="${id}" type="number" inputmode="decimal" step="0.05" value="${v}" placeholder="0" style="width:100%;background:transparent;border:0;color:var(--text);font:inherit;font-weight:700;font-size:15px;outline:none"></div>`;
+  return `<div class="card"><div class="t">Position sizer (kisi bhi trade ke liye)</div>
+    <div class="s">Entry aur stop daalo, upar wale capital aur risk % se qty niklegi.</div>
+    <div class="pgrid" style="grid-template-columns:1fr 1fr">${inp("szE","Entry ₹",SZ.entry)}${inp("szS","Stop ₹",SZ.stop)}</div>
+    <div id="szOut" style="margin-top:8px">${!ok?`<div class="s">${e>0&&st>=e?'Stop entry se neeche hona chahiye.':'Entry aur stop bharo.'}</div>`:
+      m&&m.q>0?`<div class="pgrid"><div><span>Qty</span><b>${m.q}</b></div><div><span>Paisa lagega</span><b>₹${fmt(m.amt,0)}</b></div>
+        <div><span>Risk</span><b class="neg">₹${fmt(m.risk,0)}</b></div><div><span>Stop door</span><b>${fmt((e-st)/e*100,1)}%</b></div>
+        <div><span>Target 2R</span><b>₹${fmt(e+2*(e-st))}</b></div><div><span>Target 3R</span><b>₹${fmt(e+3*(e-st))}</b></div></div>
+        ${m.amt>=MYCAP.cap*0.149?`<div class="s" style="margin-top:6px;color:var(--accent)">Qty 15% capital ki limit se kam ki gayi hai.</div>`:''}`
+      :`<div class="s" style="color:var(--neg)">Capital kam hai, 1 share bhi rule mein nahi aata.</div>`}</div></div>`;
+}
 function capCard(){
   return `<div class="card"><div class="t">Aapka capital (qty calculator)</div>
     <div class="s">Har strategy ke liye kitna capital lagaate ho? Har order ke neeche aapke hisaab se qty dikhegi.</div>
@@ -1392,7 +1460,9 @@ function posRender(){
       <div class="s">₹${fmt(P.total.start,0)} se shuru</div></div><span class="big ${pc(P.total.ret)}">${sgn(P.total.ret,2)}%</span></div>
     <div class="pgrid">${P.books.map(b=>`<div><span>${esc(b.label)}</span><b class="${pc(b.ret)}">${sgn(b.ret,1)}%</b></div>`).join("")}
       <div><span>Open positions</span><b>${P.books.reduce((a,b)=>a+b.open.length,0)}</b></div></div></div>
+  ${heatCard(P)}
   ${capCard()}
+  ${sizerCard()}
   <h2>Kal ke orders (${exits.length+buys.length})</h2>
   <div class="card">${exits.length+buys.length?[
     ...exits.map(p=>`<div class="mini"><span class="on-pill r">SELL</span><div class="grow"><b>${esc(p.s)}</b><div class="s">${esc(p.book)} · ${esc(p.exit)} · aapki poori qty becho</div></div><span class="s">open par</span></div>`),
@@ -1415,6 +1485,9 @@ function posRender(){
   const ci=el.querySelector("#capIn"), ri=el.querySelector("#riskIn");
   const upd=()=>{const c=+ci.value, r=+ri.value; if(c>0) MYCAP.cap=c; if(r>0&&r<=5) MYCAP.risk=r; saveCap(); const y=window.scrollY; posRender(); window.scrollTo(0,y)};
   ci.onchange=upd; ri.onchange=upd;
+  const se=el.querySelector("#szE"), ss=el.querySelector("#szS");
+  const szu=()=>{SZ.entry=se.value; SZ.stop=ss.value; const y=window.scrollY; posRender(); window.scrollTo(0,y)};
+  if(se){ se.onchange=szu; ss.onchange=szu; }
 }
 function positions(){
   const el=$("#v-positions");
