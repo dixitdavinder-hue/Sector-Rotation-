@@ -1,5 +1,5 @@
 {
- "cash": 62639.19353414804,
+ "cash": 105880.33793414805,
  "start_capital": 500000,
  "positions": {
   "CUPID": {
@@ -8,15 +8,6 @@
    "stop": 338.62,
    "entry_date": "2026-11-13",
    "industry": "Fast Moving Consumer Goods",
-   "rule": "ema50",
-   "setup": "pivot"
-  },
-  "GABRIEL": {
-   "qty": 30,
-   "entry": 1610.0,
-   "stop": 1444.26,
-   "entry_date": "2026-11-13",
-   "industry": "Automobile and Auto Components",
    "rule": "ema50",
    "setup": "pivot"
   },
@@ -95,5 +86,5 @@
  },
  "pending_buys": [],
  "pending_sells": {},
- "last_date": "2026-12-01"
+ "last_date": "2026-12-02"
 }

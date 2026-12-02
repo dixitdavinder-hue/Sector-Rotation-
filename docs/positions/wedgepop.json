@@ -96,7 +96,20 @@
    "setup": "wp"
   }
  },
- "pending_buys": [],
- "pending_sells": {},
- "last_date": "2026-12-01"
+ "pending_buys": [
+  {
+   "symbol": "ADANIPORTS",
+   "stop": 1836.37,
+   "est_price": 1904.0,
+   "est_qty": 12,
+   "industry": "Services",
+   "info": "RS 14.3%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  }
+ ],
+ "pending_sells": {
+  "ACMESOLAR": "close < 10 & 20 EMA"
+ },
+ "last_date": "2026-12-02"
 }

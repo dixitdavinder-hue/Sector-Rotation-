@@ -1,1 +1,3 @@
 book,action,symbol,qty,stop,note
+wedgepop,SELL,ACMESOLAR,58,,close < 10 & 20 EMA
+wedgepop,BUY,ADANIPORTS,12,1836.37,skip if it opens at/below 1836.37
