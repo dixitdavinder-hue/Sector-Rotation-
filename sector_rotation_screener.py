@@ -823,6 +823,26 @@ nav button.on{color:var(--accent)}
 .gbar{position:relative;height:10px;background:var(--card2);border-radius:9px;overflow:visible}
 .gbar i{display:block;height:100%;border-radius:9px}
 .gbar b{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:var(--muted)}
+.rschips{display:flex;flex-wrap:wrap;gap:6px}
+.rschips a{background:color-mix(in srgb,var(--pos) 16%,var(--card));color:var(--text);text-decoration:none;font-size:12.5px;font-weight:600;padding:4px 8px;border-radius:6px}
+.rschips a b{color:var(--muted);font-weight:600;margin-left:2px}
+.rsind{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.hlt{width:100%;border-collapse:collapse;font-size:13px}
+.hlt th{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;text-align:left;padding:4px}
+.hlt td{padding:6px 4px;white-space:nowrap}.hlt .n{text-align:right}
+i.hb{display:inline-block;height:14px;border-radius:2px;vertical-align:-2px}
+.srow{display:flex;align-items:center;gap:8px;margin:3px 0}
+.srow .sl{width:92px;flex:none;font-size:11.5px;color:var(--muted);line-height:1.2}
+.srow .sq{flex:1;display:flex;gap:1px;height:20px}
+.srow .sq i{flex:1;min-width:0;border-radius:1px}
+.mkstrip{display:flex;height:22px;border-radius:6px;overflow:hidden}
+.mkstrip i{flex:1;min-width:1px}
+i.mk{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.mktab{overflow-x:auto;margin-top:6px}
+.mktab table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}
+.mktab th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.mktab td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.mktab .n{text-align:right;font-variant-numeric:tabular-nums}
 .on-pill{font-weight:800;padding:4px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
 .on-pill.g{background:color-mix(in srgb,var(--pos) 18%,transparent);color:var(--pos)}
 .on-pill.r{background:color-mix(in srgb,var(--neg) 18%,transparent);color:var(--neg)}
@@ -894,6 +914,103 @@ function setupTag(s){
 }
 function ring(v,c="var(--accent)"){return `<div class="score" style="--v:${v};--c:${c}"><span>${Math.round(v)}</span></div>`}
 
+/* ---------- MARKET STRENGTH ---------- */
+const MKL=["Broad strength","Healthy, improving","Mixed","Soft","Broad weakness"];
+const MKC=["var(--lead)","#8fd3a8","var(--weak)","#f2a08a","var(--lag)"];
+let MKR=125, MKN=10;
+function hlBlock(M){
+  const t=M.at(-1), y=M.length>1?M.at(-2):null;
+  const R=[["1M","h1","l1"],["6M","h6","l6"],["52W","h52","l52"]].filter(r=>t[r[1]]!=null);
+  const mx=Math.max(1,...R.map(r=>Math.max(t[r[1]],t[r[2]])));
+  const sg=v=>v>0?"+"+v:String(v);
+  return `<div class="t" style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 4px">Fresh highs vs fresh lows</div>
+    <div class="s" style="margin-bottom:8px">Kitne stocks ne pichhle 1M / 6M / 52W ka sabse ooncha (high) ya sabse neecha (low) bhaav aaj toda. Din ke high/low par.</div>
+    <table class="hlt"><thead><tr><th></th><th class="n">New lows</th><th class="n">Net</th><th>New highs</th><th class="n">Kal net</th></tr></thead><tbody>
+    ${R.map(([l,h,lw])=>{const H=t[h],L=t[lw],N=H-L,yn=y&&y[h]!=null?y[h]-y[lw]:null;
+      return `<tr><td><b>${l}</b></td>
+        <td class="n"><span class="s">${L}</span> <i class="hb" style="width:${Math.max(2,L/mx*70)}px;background:var(--lag)"></i></td>
+        <td class="n"><b style="font-size:15px;color:${N>=0?'var(--lead)':'var(--lag)'}">${sg(N)}</b></td>
+        <td><i class="hb" style="width:${Math.max(2,H/mx*110)}px;background:var(--lead)"></i> <span class="s">${H}</span></td>
+        <td class="n s">${yn==null?"–":sg(yn)}</td></tr>`}).join("")}</tbody></table>`;
+}
+function stripRow(label,R,f,scale){
+  return `<div class="srow"><div class="sl">${label}</div><div class="sq">${R.map(x=>{const v=f(x); if(v==null) return `<i style="background:var(--card2)"></i>`;
+      const k=Math.sqrt(Math.min(1,Math.abs(v)/scale)), a=Math.round(25+k*75);
+      return `<i title="${x.d} · ${v>0?'+':''}${Math.round(v)}" style="background:color-mix(in srgb,${v>=0?'#1f8a78':'#c2553a'} ${a}%,var(--card))"></i>`}).join("")}</div></div>`;
+}
+function stripsBlock(M){
+  const R=M.slice(-MKR), sc=k=>Math.max(1,...R.map(x=>Math.abs(k(x)||0)));
+  const n1=x=>x.h1-x.l1, n6=x=>x.h6-x.l6, th=x=>x.th, a50=x=>x.p50-50;
+  return `<div class="row" style="margin:16px 0 4px"><div class="grow t" style="font-size:13px;letter-spacing:.06em;text-transform:uppercase">Pichhle ${R.length} din</div>
+      ${[[125,"6M"],[250,"1Y"],[500,"2Y"]].map(([r,l])=>`<button class="chip ${MKR===r?'on':''}" style="padding:4px 10px" onclick="mktSet(${r})">${l}</button>`).join("")}</div>
+    <div class="s" style="margin-bottom:8px">Har din ek khaana: baayein purana, daayein aaj. Hara = taakat, laal = kamzori, gehra = zyada. Monthly thrust = 20 din mein 25%+ chadhe stocks minus 25%+ gire stocks.</div>
+    ${stripRow("Net 1M highs",R,n1,sc(n1))}${stripRow("Net 6M highs",R,n6,sc(n6))}${stripRow("Monthly thrust",R,th,sc(th))}${stripRow("50 DMA ke upar",R,a50,50)}
+    <div class="row s" style="margin-top:2px"><span class="grow">${R[0].d.split("-").reverse().join("/")}</span><span>aaj</span></div>`;
+}
+function mktSet(r,n){ if(r) MKR=r; if(n) MKN=n; const e=document.getElementById("mkt"); if(e) e.innerHTML=mktCard(); }
+function mktCard(){
+  const S=D.strat; if(!S||!S.mkt||!S.mkt.length) return "";
+  const M=S.mkt, last=M.at(-1), H=S.mhead||{}, R=M.slice(-MKR);
+  const dd=d=>d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(2,4);
+  const cnt=MKL.map((_,i)=>R.filter(x=>x.r===i).length);
+  const nifty=H.n50==null?"":` Nifty apne 50 DMA se ${fmt(Math.abs(H.n50),1)}% ${H.n50>=0?"upar":"neeche"} hai aur 1-saal ke high se ${fmt(Math.abs(H.nHi),1)}% ${H.nHi>=0?"upar":"neeche"}.`;
+  const o5=M.length>5?M.at(-6):null;
+  const move=o5==null?"":` 5 din pehle: 50 DMA ${o5.p50}%${o5.p20!=null?`, 20 DMA ${o5.p20}%`:""}.`;
+  const rows=[...M].reverse().slice(0,MKN).map(x=>`<tr><td>${dd(x.d).slice(0,5)}</td>
+      <td><i class="mk" style="background:${MKC[x.r]}"></i>${MKL[x.r]}</td><td class="n">${x.p20??"–"}% / ${x.p50}%</td>
+      <td class="n">${x.h1} / ${x.l1}</td><td class="n">${x.h6} / ${x.l6}</td></tr>`).join("");
+  return `<div class="card">
+    <div class="row"><div class="grow"><div class="t">Market strength</div><div class="s">${S.wideN>S.n?`Nifty Total Market (${S.wideN} stocks)`:`Nifty 500`} · ${esc(S.asOf)}</div></div>
+      <span class="on-pill" style="background:color-mix(in srgb,${MKC[last.r]} 30%,transparent)">${MKL[last.r]}</span></div>
+    <div style="font-size:15px;line-height:1.5;margin:10px 0 12px"><b>${last.p50}%</b> stocks apne 50 DMA ke upar hain${last.p20!=null?` aur <b>${last.p20}%</b> 20 DMA ke upar`:""}.${move}
+      <b>${last.h1}</b> stocks 1-mahine ke high par, <b>${last.l1}</b> low par. 6-mahine: <b>${last.h6}</b> high, <b>${last.l6}</b> low.${nifty}</div>
+    ${hlBlock(M)}
+    ${stripsBlock(M)}
+    <div class="s" style="margin:14px 0 6px">Market read har din</div>
+    <div class="mkstrip">${R.map(x=>`<i title="${dd(x.d)} · ${MKL[x.r]} · 20 DMA ${x.p20}% · 50 DMA ${x.p50}%" style="background:${MKC[x.r]}"></i>`).join("")}</div>
+    <div class="row s" style="margin-top:4px"><span class="grow">${dd(R[0].d)}</span><span>${dd(R.at(-1).d)}</span></div>
+    <div class="s" style="margin:8px 0 4px;line-height:1.8">${MKL.map((l,i)=>`<span style="white-space:nowrap;margin-right:10px"><i class="mk" style="background:${MKC[i]}"></i>${l} <b>${cnt[i]}</b></span>`).join("")}</div>
+    <div class="mktab"><table><thead><tr><th>Date</th><th>Read</th><th class="n">20 / 50 DMA</th><th class="n">1M H/L</th><th class="n">6M H/L</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    ${MKN<M.length?`<button class="chip" style="margin-top:10px" onclick="mktSet(0,${MKN+20})">20 aur din dikhao</button>`:''}
+    <div class="s" style="margin-top:8px">Read: 50 DMA ≥ 50% aur 1M high, low se 2 guna = Broad strength · 50 DMA 5 din mein 3+ point upar = Healthy, improving · 1M low &gt; high = Soft · 50 DMA &lt; 30% aur low, high se 2 guna = Broad weakness · baaki Mixed. High/low din ke high/low par.</div>
+  </div>`;
+}
+
+/* ---------- RS RATING ---------- */
+let RSMIN=(()=>{try{return Number(localStorage.getItem("rsmin"))||90}catch(e){return 90}})(), RSIND="All";
+function rsSet(m,ind){ if(m!=null){RSMIN=Math.max(1,Math.min(99,Number(m)||90)); try{localStorage.setItem("rsmin",RSMIN)}catch(e){}}
+  if(ind!=null) RSIND=ind; const e=document.getElementById("rsr"); if(e) e.innerHTML=rsCard(); }
+function rsList(){ return (D.strat&&D.strat.rsr||[]).filter(x=>x.r>=RSMIN&&(RSIND==="All"||x.ind===RSIND)); }
+function rsCopy(){ const t=rsList().map(x=>"NSE:"+x.s).join(",");
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alertMsg("TradingView list copy ho gayi ("+rsList().length+")"),()=>prompt("Copy karo:",t)); }
+function rsCsv(){ const rows=[["symbol","rs_rating","industry"],...rsList().map(x=>[x.s,x.r,x.ind])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([rows],{type:"text/csv"})); a.download=`rs_rating_${RSMIN}plus.csv`; a.click(); }
+function alertMsg(t){ const e=document.getElementById("rsmsg"); if(e){e.textContent=t; setTimeout(()=>{e.textContent=""},2500);} }
+function rsCard(){
+  const A=D.strat&&D.strat.rsr; if(!A||!A.length) return "";
+  const inds=[...new Set(A.map(x=>x.ind))].sort(), L=rsList();
+  const tot={}, hit={}; A.forEach(x=>{tot[x.ind]=(tot[x.ind]||0)+1; if(x.r>=RSMIN) hit[x.ind]=(hit[x.ind]||0)+1;});
+  const by=Object.keys(hit).map(k=>({k,h:hit[k],t:tot[k],p:hit[k]/tot[k]*100})).sort((a,b)=>b.p-a.p||b.h-a.h);
+  return `<div class="card">
+    <div class="row"><div class="grow"><div class="t">RS rating</div><div class="s">1–99 · ${D.strat.wideN>D.strat.n?"Nifty Total Market":"Nifty 500"} ke ${A.length} stocks mein · ${esc(D.strat.asOf)}</div></div></div>
+    <div class="s" style="margin:6px 0 10px;line-height:1.5">99 = pichhle 1 saal mein lagbhag har stock se behtar, aakhri 3 mahine double gine. Hamara apna hisaab hai, MarketSmith jaisa hai par wahi nahi.</div>
+    <div class="row" style="gap:10px;align-items:flex-end">
+      <label class="s" style="display:flex;flex-direction:column;gap:4px">Kam se kam<input type="number" min="1" max="99" value="${RSMIN}" inputmode="numeric" style="width:70px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--text);font-size:15px" onchange="const v=this.value;setTimeout(()=>rsSet(v))"></label>
+      <label class="s grow" style="display:flex;flex-direction:column;gap:4px">Industry<select style="padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--text);font-size:14px;max-width:100%" onchange="const v=this.value;setTimeout(()=>rsSet(null,v))">
+        <option value="All">Sabhi industries</option>${inds.map(i=>`<option ${i===RSIND?'selected':''}>${esc(i)}</option>`).join("")}</select></label>
+    </div>
+    <div style="font-size:17px;margin:12px 0 8px"><b style="color:var(--pos);font-size:20px">${L.length}</b> ${RSIND==="All"?`/ ${A.length} stocks`:`stocks (${esc(RSIND)})`} ka RS rating ${RSMIN} ya zyada.</div>
+    <div class="rschips">${L.map(x=>`<a href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(x.s)}" target="_blank" rel="noopener">${esc(x.s)} <b>${x.r}</b></a>`).join("")||'<span class="s">Koi stock nahi.</span>'}</div>
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="chip" onclick="rsCopy()">Copy for TradingView</button><button class="chip" onclick="rsCsv()">⬇ CSV</button>
+      ${RSIND!=="All"?`<button class="chip" onclick="rsSet(null,'All')">Sabhi industries</button>`:""}<span id="rsmsg" class="s"></span></div>
+    ${by.length?`<div class="s" style="margin:14px 0 6px">Industry jisme ${RSMIN}+ wale stocks ka hissa sabse zyada (tap karke filter):</div>
+    ${by.slice(0,12).map(o=>`<div class="rsind" onclick="rsSet(null,'${esc(o.k).replace(/'/g,"\\'")}')"><div class="grow"><b>${esc(o.k)}</b> <span class="s">· ${o.t} stocks</span>
+      <div class="gbar" style="margin-top:4px"><i style="width:${o.p}%;background:var(--pos);opacity:.75"></i></div></div><span class="s" style="white-space:nowrap">${o.h}/${o.t} · ${Math.round(o.p)}%</span></div>`).join("")}`:""}
+  </div>`;
+}
+
 /* ---------- HOME ---------- */
 function home(){
   const S=D.sectors, cnt=q=>S.filter(s=>s.Quadrant===q).length;
@@ -920,6 +1037,8 @@ function home(){
       <div class="s">Breadth: 200 DMA ${fmt(D.strat.breadth.p200,0)}% · 20 DMA ${fmt(D.strat.breadth.p20,0)}% · ${D.strat.pivot.length} pivot · ${D.strat.pos.length} positional</div></div>
       <span class="on-pill ${D.strat.pivotOn?'g':'r'}">Pivot ${D.strat.pivotOn?'ON':'OFF'}</span>
       <span class="on-pill ${D.strat.posOn?'g':'r'}">Pos ${D.strat.posOn?'ON':'OFF'}</span></div></div>`:''}
+    <div id="mkt">${mktCard()}</div>
+    <div id="rsr">${rsCard()}</div>
     <div class="tiles">
       ${["Leading","Improving","Weakening","Lagging"].map(q=>`<div class="tile q-${q}" onclick="goSectors('${q}')"><b>${cnt(q)}</b><span>${q}</span></div>`).join("")}
     </div>
@@ -1332,6 +1451,46 @@ home();
 # ----------------------------------------------------------------------------- daily strategy signals
 UNIVERSE_FILE = "nifty500_list.csv"
 NIFTY500_URL = "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv"
+# wider list (Nifty Total Market = Nifty 500 + Nifty Microcap 250) - used only for RS rating and market strength
+WIDE_FILE = os.path.join("docs", "niftytotalmarket_list.csv")
+WIDE_URLS = ("https://www.niftyindices.com/IndexConstituent/ind_niftytotalmarket_list.csv",
+             "https://niftyindices.com/IndexConstituent/ind_niftytotalmarket_list.csv",
+             "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
+             "https://niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv")
+
+
+def load_wide_universe(base):
+    """symbol -> industry for Nifty Total Market. Downloads the list each run and keeps a copy in docs/;
+    if niftyindices.com is down it uses that copy, and if there is none it falls back to the Nifty 500."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, WIDE_FILE)
+    wide = dict(base)
+    got = False
+    try:
+        import requests
+        for url in WIDE_URLS:
+            try:
+                r = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+                r.raise_for_status()
+                u = pd.read_csv(io.StringIO(r.text))
+                if "Symbol" not in u or len(u) < 100:
+                    continue
+                wide.update(dict(zip(u["Symbol"].astype(str).str.strip(), u.get("Industry", pd.Series(["Other"] * len(u))))))
+                got = True
+                if "totalmarket" in url:
+                    break
+            except Exception:  # noqa: BLE001
+                continue
+    except Exception as e:  # noqa: BLE001
+        print(f"  wide list download skipped: {e}")
+    if got and len(wide) > len(base):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        pd.DataFrame({"symbol": list(wide), "industry": list(wide.values())}).to_csv(path, index=False)
+    elif os.path.exists(path):
+        u = pd.read_csv(path)
+        wide.update(dict(zip(u.symbol, u.industry)))
+    print(f"  wide universe for RS rating / market strength: {len(wide)} stocks")
+    return wide
 POS_SETUPS = ("Base breakout", "Near 52W high", "Weekly uptrend")
 
 
@@ -1494,6 +1653,76 @@ def trend_template(h, l, c):
                 and cl >= 0.75 * hi52 and cl >= 1.30 * lo52)
 
 
+MKT_LABELS = ("Broad strength", "Healthy, improving", "Mixed", "Soft", "Broad weakness")
+
+
+def market_read(p50, chg5, h1, l1):
+    """One word for the day's market, from % above 50 DMA, its 5-day change and 1-month highs vs lows."""
+    if p50 >= 50 and h1 >= 2 * max(l1, 1):
+        return MKT_LABELS[0]
+    if p50 < 30 and l1 >= 2 * max(h1, 1):
+        return MKT_LABELS[4]
+    if l1 > h1:
+        return MKT_LABELS[3]
+    if chg5 >= 3:
+        return MKT_LABELS[1]
+    return MKT_LABELS[2]
+
+
+def market_strength(closes, p50, period="2y", days=260, p20=None, highs=None, lows=None):
+    """Daily market-strength history: % above 20/50 DMA, fresh 1M / 6M / 52W highs and lows (a stock counts
+    when its day's high/low goes past the extreme of the previous N sessions), monthly thrust, a one-word read."""
+    hi_ = closes if highs is None else highs.reindex_like(closes)
+    lo_ = closes if lows is None else lows.reindex_like(closes)
+
+    def count(win, hi):
+        if hi:
+            prev = hi_.shift(1).rolling(win, min_periods=win).max(); x = hi_ > prev
+        else:
+            prev = lo_.shift(1).rolling(win, min_periods=win).min(); x = lo_ < prev
+        return x.sum(axis=1).where(prev.notna().sum(axis=1) > 0)
+    h1, l1, h6, l6, h52, l52 = (count(21, True), count(21, False), count(126, True), count(126, False),
+                                count(252, True), count(252, False))
+    m20 = closes / closes.shift(20) - 1
+    thrust = ((m20 >= 0.25).sum(axis=1) - (m20 <= -0.25).sum(axis=1)).where(m20.notna().sum(axis=1) > 0)
+    chg5 = p50 - p50.shift(5)
+    if p20 is None:
+        p20 = p50
+    df = pd.DataFrame({"p20": p20, "p50": p50, "c5": chg5, "h1": h1, "l1": l1, "h6": h6, "l6": l6,
+                       "h52": h52, "l52": l52, "th": thrust})
+    df = df.dropna(subset=["p20", "p50", "c5", "h1", "l1", "h6", "l6", "th"]).tail(days)
+    iv = lambda v: None if pd.isna(v) else int(v)
+    rows = [{"d": f"{d:%Y-%m-%d}", "p20": round(float(r.p20)), "p50": round(float(r.p50)), "h1": int(r.h1), "l1": int(r.l1),
+             "h6": int(r.h6), "l6": int(r.l6), "h52": iv(r.h52), "l52": iv(r.l52), "th": int(r.th),
+             "r": MKT_LABELS.index(market_read(r.p50, r.c5, r.h1, r.l1))}
+            for d, r in df.iterrows()]
+    head = {}
+    try:
+        import yfinance as yf
+        nd = yf.download(BENCHMARK[1], period=period, interval="1d", auto_adjust=True, progress=False)
+        nc = nd["Close"]
+        nc = (nc.iloc[:, 0] if isinstance(nc, pd.DataFrame) else nc).dropna()
+        nc = drop_live_bar(nc.to_frame()).iloc[:, 0]
+        head = {"n50": round(pct(nc.iloc[-1], nc.rolling(50).mean().iloc[-1]), 1),
+                "nHi": round(pct(nc.iloc[-1], nc.tail(252).max()), 1)}
+    except Exception as e:  # noqa: BLE001
+        print(f"  Nifty level for market strength skipped: {e}")
+    return rows, head
+
+
+def rs_rating(closes, uni):
+    """IBD-style RS rating 1-99 inside our Nifty 500 universe: 1-year performance with the latest
+    3 months counted twice (2*C/C63 + C/C126 + C/C189 + C/C252), then a percentile rank."""
+    c = closes.ffill()
+    if len(c) < 253:
+        return []
+    last = c.iloc[-1]
+    perf = 2 * last / c.iloc[-64] + last / c.iloc[-127] + last / c.iloc[-190] + last / c.iloc[-253]
+    perf = perf[c.iloc[-253:].notna().all()].dropna()
+    rank = (perf.rank(pct=True) * 98 + 1).round().clip(1, 99).astype(int)
+    return sorted(({"s": s, "r": int(r), "ind": uni.get(s, "Other")} for s, r in rank.items()), key=lambda x: (-x["r"], x["s"]))
+
+
 def strategy_signals(period="2y"):
     """Daily screen for the two back-tested strategies on the Nifty 500."""
     uni = load_universe()
@@ -1510,6 +1739,24 @@ def strategy_signals(period="2y"):
         return (closes > sma).sum(axis=1) / sma.notna().sum(axis=1) * 100
 
     p20, p50, p200 = pct_above(20), pct_above(50), pct_above(200)
+    # RS rating + market strength on the wider Nifty Total Market list (strategies stay on the Nifty 500)
+    wide = load_wide_universe(uni)
+    wdata = dict(data)
+    extra = [s for s in wide if s not in wdata]
+    if extra:
+        try:
+            wdata.update(fetch_stocks(extra, period))
+        except Exception as e:  # noqa: BLE001
+            print(f"  extra stocks skipped: {e}")
+    wcl = pd.DataFrame({s: d["Close"] for s, d in wdata.items()}).sort_index()
+    whi = pd.DataFrame({s: d["High"] for s, d in wdata.items() if "High" in d}).sort_index()
+    wlo = pd.DataFrame({s: d["Low"] for s, d in wdata.items() if "Low" in d}).sort_index()
+
+    def wabove(n):
+        sma = wcl.rolling(n).mean()
+        return (wcl > sma).sum(axis=1) / sma.notna().sum(axis=1) * 100
+    mkt, mhead = market_strength(wcl, wabove(50), period, days=500, p20=wabove(20), highs=whi, lows=wlo)
+    rsr = rs_rating(wcl, wide)
 
     # industry rotation on equal-weight industry indices (as in the backtest)
     groups = {}
@@ -1575,6 +1822,7 @@ def strategy_signals(period="2y"):
         "hist": [{"d": f"{d:%Y-%m-%d}", "p20": round(r.p20, 1), "p50": round(r.p50, 1), "p200": round(r.p200, 1)}
                  for d, r in hist.iterrows()],
         "pivotOn": bool(p200.iloc[-1] >= 50), "posOn": bool(p20.iloc[-1] >= 50),
+        "mkt": mkt, "mhead": mhead, "rsr": rsr, "wideN": int(wcl.shape[1]),
         "pivot": piv, "pos": pos, "watch": watch[:40], "exits": exits, "vcp": vcp, "wp": wp,
         "industries": [{"ind": k, "q": r["Quadrant"], "sig": r["Signal"]} for k, r in iq.iterrows()],
     }
