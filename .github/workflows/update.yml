@@ -33,6 +33,9 @@ jobs:
           touch docs/.nojekyll
 
       - name: Update positions (model portfolio for the Positions tab)
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           mkdir -p docs/positions
           for f in pivot.json pivot_equity.csv positional.json positional_equity.csv positions.json; do
