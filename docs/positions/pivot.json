@@ -85,6 +85,8 @@
   }
  },
  "pending_buys": [],
- "pending_sells": {},
- "last_date": "2026-12-02"
+ "pending_sells": {
+  "CEMPRO": "close < 50 EMA"
+ },
+ "last_date": "2026-12-03"
 }

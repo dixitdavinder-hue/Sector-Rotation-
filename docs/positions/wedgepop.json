@@ -1,5 +1,5 @@
 {
- "cash": 73.24234898382173,
+ "cash": 1000.575595687922,
  "start_capital": 500000,
  "positions": {
   "GESHIP": {
@@ -59,15 +59,6 @@
     "2026-11-30"
    ]
   },
-  "ACMESOLAR": {
-   "qty": 58,
-   "entry": 412.4,
-   "stop": 396.66,
-   "entry_date": "2026-11-25",
-   "industry": "Power",
-   "rule": "wedge",
-   "setup": "wp"
-  },
   "HAL": {
    "qty": 9,
    "entry": 5090.0,
@@ -94,22 +85,32 @@
    "industry": "Power",
    "rule": "wedge",
    "setup": "wp"
+  },
+  "ADANIPORTS": {
+   "qty": 12,
+   "entry": 1913.0,
+   "stop": 1836.37,
+   "entry_date": "2026-12-03",
+   "industry": "Services",
+   "rule": "wedge",
+   "setup": "wp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "ADANIPORTS",
-   "stop": 1836.37,
-   "est_price": 1904.0,
-   "est_qty": 12,
+   "symbol": "FSL",
+   "stop": 270.64,
+   "est_price": 287.65,
+   "est_qty": 264,
    "industry": "Services",
-   "info": "RS 14.3%, Wedge Pop",
+   "info": "RS 10.8%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
  ],
  "pending_sells": {
-  "ACMESOLAR": "close < 10 & 20 EMA"
+  "TATAELXSI": "close < 10 & 20 EMA",
+  "TECHM": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-02"
+ "last_date": "2026-12-03"
 }

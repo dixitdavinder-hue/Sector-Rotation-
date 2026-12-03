@@ -1,0 +1,5 @@
+book,action,symbol,qty,stop,note
+pivot,SELL,CEMPRO,25,,close < 50 EMA
+wedgepop,SELL,TATAELXSI,19,,close < 10 & 20 EMA
+wedgepop,SELL,TECHM,82,,close < 10 & 20 EMA
+wedgepop,BUY,FSL,264,270.64,skip if it opens at/below 270.64
