@@ -1,0 +1,2 @@
+book,action,symbol,qty,stop,note
+pivot,BUY-STOP,ACMESOLAR,174,410.41,only if price trades above 437.04; stop = fill - 2xATR (max 10%)

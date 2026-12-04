@@ -1,5 +1,5 @@
 {
- "cash": 105880.33793414805,
+ "cash": 137691.58793414803,
  "start_capital": 500000,
  "positions": {
   "CUPID": {
@@ -56,15 +56,6 @@
    "rule": "ema50",
    "setup": "pivot"
   },
-  "CEMPRO": {
-   "qty": 25,
-   "entry": 1440.0,
-   "stop": 1245.99,
-   "entry_date": "2026-11-23",
-   "industry": "Construction",
-   "rule": "ema50",
-   "setup": "pivot"
-  },
   "SYRMA": {
    "qty": 38,
    "entry": 1536.53,
@@ -84,9 +75,21 @@
    "setup": "pivot"
   }
  },
- "pending_buys": [],
- "pending_sells": {
-  "CEMPRO": "close < 50 EMA"
- },
- "last_date": "2026-12-03"
+ "pending_buys": [
+  {
+   "symbol": "ACMESOLAR",
+   "stop": 410.41,
+   "est_price": 437.04,
+   "est_qty": 174,
+   "industry": "Power",
+   "info": "RS 2.1%, VCP 23.2/9.4/6.1%",
+   "rule": "sma50",
+   "setup": "vcp",
+   "type": "stop",
+   "level": 437.04,
+   "atr": 13.31
+  }
+ ],
+ "pending_sells": {},
+ "last_date": "2026-12-04"
 }

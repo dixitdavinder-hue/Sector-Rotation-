@@ -1,5 +1,5 @@
 {
- "cash": 1000.575595687922,
+ "cash": 70457.61471635444,
  "start_capital": 500000,
  "positions": {
   "GESHIP": {
@@ -29,15 +29,6 @@
    "rule": "wedge",
    "setup": "wp"
   },
-  "TATAELXSI": {
-   "qty": 19,
-   "entry": 3859.8,
-   "stop": 3620.51,
-   "entry_date": "2026-11-23",
-   "industry": "Information Technology",
-   "rule": "wedge",
-   "setup": "wp"
-  },
   "PTCIL": {
    "qty": 3,
    "entry": 24880.0,
@@ -46,18 +37,6 @@
    "industry": "Capital Goods",
    "rule": "wedge",
    "setup": "wp"
-  },
-  "TECHM": {
-   "qty": 82,
-   "entry": 900.15,
-   "stop": 845.0,
-   "entry_date": "2026-11-25",
-   "industry": "Information Technology",
-   "rule": "wedge",
-   "setup": "wp",
-   "ca": [
-    "2026-11-30"
-   ]
   },
   "HAL": {
    "qty": 9,
@@ -94,23 +73,18 @@
    "industry": "Services",
    "rule": "wedge",
    "setup": "wp"
-  }
- },
- "pending_buys": [
-  {
-   "symbol": "FSL",
+  },
+  "FSL": {
+   "qty": 265,
+   "entry": 287.65,
    "stop": 270.64,
-   "est_price": 287.65,
-   "est_qty": 264,
+   "entry_date": "2026-12-04",
    "industry": "Services",
-   "info": "RS 10.8%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
- ],
- "pending_sells": {
-  "TATAELXSI": "close < 10 & 20 EMA",
-  "TECHM": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-03"
+ "pending_buys": [],
+ "pending_sells": {},
+ "last_date": "2026-12-04"
 }
