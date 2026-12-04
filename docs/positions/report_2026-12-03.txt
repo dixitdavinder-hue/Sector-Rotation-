@@ -3,11 +3,10 @@ PAPER TRADING  -  data up to 2026-12-03
 Breadth: 20 DMA 51.0% | 50 DMA 59.0% | 200 DMA 49.6%
 Pivot breakout filter: OFF | Positional filter: ON | VCP + Wedge Pop: no breadth filter
 
---- PIVOT BREAKOUT + VCP: equity Rs 510,226  (+2.0% since start)  cash Rs 105,880
-  SELL CEMPRO x 25 at tomorrow's open  (close < 50 EMA)
-  Open positions: 9
+--- PIVOT BREAKOUT + VCP: equity Rs 509,849  (+2.0% since start)  cash Rs 137,692
+  BUY-STOP ACMESOLAR x ~174 above 437.04 tomorrow, stop ~410.41  [Power, RS 2.1%, VCP 23.2/9.4/6.1%]
+  Open positions: 8
     ABDL            52 @    784.25 (2026-11-17)  now    898.10  +14.5%  stop    690.14  50 EMA    747.64
-    CEMPRO          25 @   1440.00 (2026-11-23)  now   1287.50  -10.6%  stop   1245.99  50 EMA   1293.54
     CRAFTSMAN        3 @  11838.00 (2026-11-20)  now  12368.00   +4.5%  stop  10498.40  50 EMA  11134.96
     CUPID           99 @    388.90 (2026-11-13)  now    429.15  +10.3%  stop    338.62  50 EMA    345.82
     HONASA          84 @    495.65 (2026-11-13)  now    548.00  +10.6%  stop    436.17  50 EMA    489.46
@@ -15,7 +14,7 @@ Pivot breakout filter: OFF | Positional filter: ON | VCP + Wedge Pop: no breadth
     SANSERA         10 @   4890.00 (2026-12-01)  now   5078.30   +3.9%  stop   4400.88  50 EMA   4433.29
     SYRMA           38 @   1536.53 (2026-11-30)  now   1600.70   +4.2%  stop   1406.97  50 SMA   1590.34
     WELSPUNLIV     162 @    267.00 (2026-11-23)  now    291.05   +9.0%  stop    236.53  50 EMA    243.32
-  Closed trades: 2, won 0%, P&L Rs -9,403
+  Closed trades: 3, won 0%, P&L Rs -13,664
 
 --- POSITIONAL: equity Rs 529,254  (+5.9% since start)  cash Rs 115,359
   No orders for tomorrow.
@@ -31,21 +30,18 @@ Pivot breakout filter: OFF | Positional filter: ON | VCP + Wedge Pop: no breadth
     TVSMOTOR         8 @   4390.00 (2026-11-05)  now   4390.00   +0.0%  stop   3811.46  50 EMA   4309.98
     WELSPUNLIV     152 @    265.62 (2026-11-05)  now    291.05   +9.6%  stop    232.82  50 EMA    243.32
 
---- WEDGE POP: equity Rs 508,029  (+1.6% since start)  cash Rs 1,001
-  SELL TATAELXSI x 19 at tomorrow's open  (close < 10 & 20 EMA)
-  SELL TECHM x 82 at tomorrow's open  (close < 10 & 20 EMA)
-  BUY  FSL x ~264 at tomorrow's open (close 287.65), stop 270.64  [Services, RS 10.8%, Wedge Pop]
-  Open positions: 10
+--- WEDGE POP: equity Rs 509,106  (+1.8% since start)  cash Rs 70,458
+  No orders for tomorrow.
+  Open positions: 9
     ADANIPORTS      12 @   1913.00 (2026-12-03)  now   1921.90   +0.5%  stop   1836.37  10 & 20 EMA   1887.22
+    FSL            265 @    287.65 (2026-12-04)  now    287.65   -0.0%  stop    270.64  10 & 20 EMA    282.17
     GESHIP          36 @   1526.10 (2026-11-16)  now   1647.00   +7.9%  stop   1387.93  10 & 20 EMA   1555.76
     HAL              9 @   5090.00 (2026-11-30)  now   5470.00   +7.5%  stop   4718.69  10 & 20 EMA   5048.43
     NHPC             5 @     80.35 (2026-12-01)  now     78.75   -2.0%  stop     74.48  10 & 20 EMA     77.02
     PERSISTENT      11 @   6159.50 (2026-11-23)  now   6148.00   -0.2%  stop   5739.16  10 & 20 EMA   6106.76
     PTCIL            3 @  24880.00 (2026-11-25)  now  27405.00  +10.1%  stop  23342.70  10 & 20 EMA  25025.25
     SONACOMS         4 @    918.90 (2026-12-01)  now    969.00   +5.5%  stop    842.52  10 & 20 EMA    903.27
-    TATAELXSI       19 @   3859.80 (2026-11-23)  now   3744.00   -3.0%  stop   3620.51  10 & 20 EMA   3796.71
-    TECHM           82 @    900.15 (2026-11-25)  now    896.00   -0.5%  stop    845.00  10 & 20 EMA    896.27
     VIJAYA          48 @   1490.00 (2026-11-17)  now   1598.40   +7.3%  stop   1388.03  10 & 20 EMA   1527.72
-  Closed trades: 6, won 0%, P&L Rs -9,176
+  Closed trades: 8, won 12%, P&L Rs -10,782
 
-TOTAL: Rs 1,547,508 on Rs 1,500,000  (+3.2%)
+TOTAL: Rs 1,548,208 on Rs 1,500,000  (+3.2%)

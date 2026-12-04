@@ -1,5 +1,2 @@
 book,action,symbol,qty,stop,note
-pivot,SELL,CEMPRO,25,,close < 50 EMA
-wedgepop,SELL,TATAELXSI,19,,close < 10 & 20 EMA
-wedgepop,SELL,TECHM,82,,close < 10 & 20 EMA
-wedgepop,BUY,FSL,264,270.64,skip if it opens at/below 270.64
+pivot,BUY-STOP,ACMESOLAR,174,410.41,only if price trades above 437.04; stop = fill - 2xATR (max 10%)
