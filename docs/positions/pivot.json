@@ -78,18 +78,18 @@
  "pending_buys": [
   {
    "symbol": "ACMESOLAR",
-   "stop": 410.41,
+   "stop": 411.92,
    "est_price": 437.04,
-   "est_qty": 174,
+   "est_qty": 175,
    "industry": "Power",
-   "info": "RS 2.1%, VCP 23.2/9.4/6.1%",
+   "info": "RS 1.9%, VCP 23.2/9.4/6.1%",
    "rule": "sma50",
    "setup": "vcp",
    "type": "stop",
    "level": 437.04,
-   "atr": 13.31
+   "atr": 12.56
   }
  ],
  "pending_sells": {},
- "last_date": "2026-12-04"
+ "last_date": "2026-12-07"
 }

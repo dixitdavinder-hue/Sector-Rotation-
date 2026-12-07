@@ -84,7 +84,18 @@
    "setup": "wp"
   }
  },
- "pending_buys": [],
+ "pending_buys": [
+  {
+   "symbol": "SAGILITY",
+   "stop": 43.23,
+   "est_price": 47.1,
+   "est_qty": 1334,
+   "industry": "Information Technology",
+   "info": "RS 2.2%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  }
+ ],
  "pending_sells": {},
- "last_date": "2026-12-04"
+ "last_date": "2026-12-07"
 }
