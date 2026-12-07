@@ -1005,6 +1005,31 @@ function mktCard(){
   </div>`;
 }
 
+/* ---------- STRONG THEMES (industry groups) ---------- */
+let THN=10;
+function thSet(n){ THN=n; const e=document.getElementById("thm"); if(e) e.innerHTML=themeCard(); }
+function themeCard(){
+  const R=D.strat&&D.strat.themes; if(!R||!R.length) return "";
+  const N=R.length, VC={Improving:"var(--pos)",Leading:"var(--lead)",Steady:"var(--muted)",Weakening:"var(--weak)",Lagging:"var(--neg)"};
+  const VH={Improving:"Sudhar",Leading:"Aage",Steady:"Sthir",Weakening:"Kamzor",Lagging:"Peeche"};
+  const pts=v=>`<span style="color:${v>0?'var(--pos)':v<0?'var(--neg)':'var(--muted)'}">${v>0?'+':''}${v}</span>`;
+  const imp=R.filter(r=>r.v==="Improving").sort((a,b)=>a.rk-b.rk).slice(0,2);
+  const say=r=>`<b>${esc(r.g)}</b> ${N} groups mein <b>#${r.rk}</b> par hai (5 session pehle #${r.rk0}). ${r.ab}% stocks 50 DMA ke upar (${r.abd>=0?'+':''}${r.abd} pts), ${r.nr}% 52W high ke 5% andar (${r.nrd>=0?'+':''}${r.nrd} pts), median RS ${r.rs}. Steam: ${r.steam==="Holding"?"tika hua":"dheela pad raha"}.`;
+  return `<div class="card">
+    <div class="row"><div class="grow"><div class="t">Strong themes</div><div class="s">Industry groups ki rank · 5 session pehle se aaj · ${esc(D.strat.asOf)}</div></div></div>
+    ${imp.length?`<div style="font-size:14.5px;line-height:1.55;margin:10px 0">${imp.map(say).join("<br><br>")}</div>`:`<div class="s" style="margin:10px 0">Aaj koi group tezi se sudhar nahi raha.</div>`}
+    <div class="mktab"><table><thead><tr><th>Group</th><th>Verdict</th><th class="n">Rank 5d→aaj</th><th class="n">50 DMA</th><th class="n">52W high</th><th class="n">RS</th><th class="n">Steam</th></tr></thead><tbody>
+    ${R.slice(0,THN).map(r=>`<tr><td style="white-space:normal;min-width:96px;max-width:120px;font-size:12px"><b>${esc(r.g)}</b> <span class="s">${r.n}</span></td>
+      <td style="color:${VC[r.v]}">${VH[r.v]}</td>
+      <td class="n" style="color:${r.rk<r.rk0?'var(--pos)':r.rk>r.rk0?'var(--neg)':'var(--muted)'}">${r.rk0} → ${r.rk}</td>
+      <td class="n">${r.ab}% ${pts(r.abd)}</td><td class="n">${r.nr}% ${pts(r.nrd)}</td><td class="n">${r.rs}</td>
+      <td class="n" style="color:${r.steam==="Holding"?'var(--pos)':'var(--weak)'}">${r.steam==="Holding"?"Tika":"Dheela"}</td></tr>`).join("")}
+    </tbody></table></div>
+    ${THN<N?`<button class="chip" style="margin-top:10px" onclick="thSet(${N})">Sabhi ${N} groups dikhao</button>`:`<button class="chip" style="margin-top:10px" onclick="thSet(10)">Kam dikhao</button>`}
+    <div class="s" style="margin-top:8px;line-height:1.5">Rank = 40% median RS + 30% 50 DMA ke upar % + 30% 52W high ke 5% andar %. Sudhar raha = rank 3+ upar ya 50 DMA % 10+ pts upar · Kamzor = ulta · Sabse aage = top 5 · Peeche = neeche ke 5. Steam: group ka equal-weight index apne 10 EMA ke upar = tika hua.</div>
+  </div>`;
+}
+
 /* ---------- RS RATING ---------- */
 let RSMIN=(()=>{try{return Number(localStorage.getItem("rsmin"))||90}catch(e){return 90}})(), RSIND="All";
 function rsSet(m,ind){ if(m!=null){RSMIN=Math.max(1,Math.min(99,Number(m)||90)); try{localStorage.setItem("rsmin",RSMIN)}catch(e){}}
@@ -1067,6 +1092,7 @@ function home(){
       <span class="on-pill ${D.strat.pivotOn?'g':'r'}">Pivot ${D.strat.pivotOn?'ON':'OFF'}</span>
       <span class="on-pill ${D.strat.posOn?'g':'r'}">Pos ${D.strat.posOn?'ON':'OFF'}</span></div></div>`:''}
     <div id="mkt">${mktCard()}</div>
+    <div id="thm">${themeCard()}</div>
     <div id="rsr">${rsCard()}</div>
     <div class="tiles">
       ${["Leading","Improving","Weakening","Lagging"].map(q=>`<div class="tile q-${q}" onclick="goSectors('${q}')"><b>${cnt(q)}</b><span>${q}</span></div>`).join("")}
@@ -1796,6 +1822,61 @@ def rs_rating(closes, uni):
     return sorted(({"s": s, "r": int(r), "ind": uni.get(s, "Other")} for s, r in rank.items()), key=lambda x: (-x["r"], x["s"]))
 
 
+def industry_themes(closes, highs, uni, lag=5, min_n=5):
+    """Rank every industry group (>= min_n stocks) on today's strength and 5 sessions ago:
+    score = 0.4 * median RS rating + 0.3 * % above 50 DMA + 0.3 * % within 5% of the 52-week high."""
+    c = closes.ffill()
+    hi = (highs.reindex_like(c) if highs is not None else c).ffill()
+    if len(c) < 260 + lag:
+        return []
+    def snap(k):                                    # k sessions back
+        cc = c.iloc[: len(c) - k]; hh = hi.iloc[: len(hi) - k]
+        last = cc.iloc[-1]
+        perf = 2 * last / cc.iloc[-64] + last / cc.iloc[-127] + last / cc.iloc[-190] + last / cc.iloc[-253]
+        rs = perf.rank(pct=True) * 98 + 1
+        above = last > cc.tail(50).mean()
+        near = last >= 0.95 * hh.tail(252).max()
+        return rs, above, near
+    now, ago = snap(0), snap(lag)
+    ind = pd.Series({s: uni.get(s, "Other") for s in c.columns})
+    ew = c.pct_change().fillna(0)
+    rows = []
+    for g, members in ind.groupby(ind).groups.items():
+        m = [s for s in members if s in now[0].index and not np.isnan(now[0][s])]
+        if len(m) < min_n or g in ("Other", "", None):
+            continue
+        def stats(sn):
+            rs, ab, nr = sn
+            mm = [s for s in m if not np.isnan(rs.get(s, np.nan))]
+            return float(rs[mm].median()), float(ab[mm].mean() * 100), float(nr[mm].mean() * 100)
+        rs1, ab1, nr1 = stats(now); rs0, ab0, nr0 = stats(ago)
+        idx = (1 + ew[m].mean(axis=1)).cumprod()
+        steam = "Holding" if idx.iloc[-1] >= idx.ewm(span=10, adjust=False).mean().iloc[-1] else "Fading"
+        rows.append({"g": str(g), "n": len(m), "rs": round(rs1), "ab": round(ab1), "abd": round(ab1 - ab0), "nr": round(nr1),
+                     "nrd": round(nr1 - nr0), "sc": 0.4 * rs1 + 0.3 * ab1 + 0.3 * nr1, "sc0": 0.4 * rs0 + 0.3 * ab0 + 0.3 * nr0,
+                     "steam": steam})
+    if not rows:
+        return []
+    for key, rk in (("sc", "rk"), ("sc0", "rk0")):
+        for i, r in enumerate(sorted(rows, key=lambda r: -r[key]), 1):
+            r[rk] = i
+    N = len(rows)
+    for r in rows:
+        up = r["rk0"] - r["rk"]
+        if up <= -3 or r["abd"] <= -10:
+            r["v"] = "Weakening"
+        elif up >= 3 or r["abd"] >= 10:
+            r["v"] = "Improving"
+        elif r["rk"] <= 5:
+            r["v"] = "Leading"
+        elif r["rk"] > N - 5:
+            r["v"] = "Lagging"
+        else:
+            r["v"] = "Steady"
+        r.pop("sc"); r.pop("sc0")
+    return sorted(rows, key=lambda r: r["rk"])
+
+
 def strategy_signals(period="2y"):
     """Daily screen for the two back-tested strategies on the Nifty 500."""
     uni = load_universe()
@@ -1830,6 +1911,10 @@ def strategy_signals(period="2y"):
         return (wcl > sma).sum(axis=1) / sma.notna().sum(axis=1) * 100
     mkt, mhead = market_strength(wcl, wabove(50), period, days=500, p20=wabove(20), highs=whi, lows=wlo)
     rsr = rs_rating(wcl, wide)
+    try:
+        themes = industry_themes(wcl, whi, wide)
+    except Exception as e:  # noqa: BLE001
+        print(f"  industry themes skipped: {e}"); themes = []
 
     # industry rotation on equal-weight industry indices (as in the backtest)
     groups = {}
@@ -1895,7 +1980,7 @@ def strategy_signals(period="2y"):
         "hist": [{"d": f"{d:%Y-%m-%d}", "p20": round(r.p20, 1), "p50": round(r.p50, 1), "p200": round(r.p200, 1)}
                  for d, r in hist.iterrows()],
         "pivotOn": bool(p200.iloc[-1] >= 50), "posOn": bool(p20.iloc[-1] >= 50),
-        "mkt": mkt, "mhead": mhead, "rsr": rsr, "wideN": int(wcl.shape[1]),
+        "mkt": mkt, "mhead": mhead, "rsr": rsr, "themes": themes, "wideN": int(wcl.shape[1]),
         "pivot": piv, "pos": pos, "watch": watch[:40], "exits": exits, "vcp": vcp, "wp": wp,
         "industries": [{"ind": k, "q": r["Quadrant"], "sig": r["Signal"]} for k, r in iq.iterrows()],
     }
