@@ -1006,27 +1006,31 @@ function mktCard(){
 }
 
 /* ---------- STRONG THEMES (industry groups) ---------- */
-let THN=10;
-function thSet(n){ THN=n; const e=document.getElementById("thm"); if(e) e.innerHTML=themeCard(); }
+let THN=10, THMODE=(()=>{try{return localStorage.getItem("thmode")||"fine"}catch(e){return "fine"}})();
+function thSet(n,m){ if(n!=null) THN=n; if(m){THMODE=m; THN=10; try{localStorage.setItem("thmode",m)}catch(e){}}
+  const e=document.getElementById("thm"); if(e) e.innerHTML=themeCard(); }
 function themeCard(){
-  const R=D.strat&&D.strat.themes; if(!R||!R.length) return "";
+  const S=D.strat||{}, hasF=!!(S.themesFine&&S.themesFine.length), fine=hasF&&THMODE==="fine";
+  const R=fine?S.themesFine:S.themes; if(!R||!R.length) return "";
   const N=R.length, VC={Improving:"var(--pos)",Leading:"var(--lead)",Steady:"var(--muted)",Weakening:"var(--weak)",Lagging:"var(--neg)"};
   const VH={Improving:"Sudhar",Leading:"Aage",Steady:"Sthir",Weakening:"Kamzor",Lagging:"Peeche"};
   const pts=v=>`<span style="color:${v>0?'var(--pos)':v<0?'var(--neg)':'var(--muted)'}">${v>0?'+':''}${v}</span>`;
   const imp=R.filter(r=>r.v==="Improving").sort((a,b)=>a.rk-b.rk).slice(0,2);
   const say=r=>`<b>${esc(r.g)}</b> ${N} groups mein <b>#${r.rk}</b> par hai (5 session pehle #${r.rk0}). ${r.ab}% stocks 50 DMA ke upar (${r.abd>=0?'+':''}${r.abd} pts), ${r.nr}% 52W high ke 5% andar (${r.nrd>=0?'+':''}${r.nrd} pts), median RS ${r.rs}. Steam: ${r.steam==="Holding"?"tika hua":"dheela pad raha"}.`;
   return `<div class="card">
-    <div class="row"><div class="grow"><div class="t">Strong themes</div><div class="s">Industry groups ki rank · 5 session pehle se aaj · ${esc(D.strat.asOf)}</div></div></div>
+    <div class="row"><div class="grow"><div class="t">Strong themes</div><div class="s">${fine?"Chhote":"Bade"} industry groups ki rank · 5 session pehle se aaj · ${esc(D.strat.asOf)}</div></div></div>
+    ${hasF?`<div style="display:flex;gap:8px;margin-top:10px"><button class="chip${fine?' on':''}" onclick="thSet(null,'fine')">Chhote groups (${S.themesFine.length})</button><button class="chip${fine?'':' on'}" onclick="thSet(null,'broad')">Bade groups (${S.themes.length})</button></div>`
+      :`<div class="s" style="margin-top:8px">Chhote groups (Aerospace &amp; Defense jaise) ki list ban rahi hai, 1–2 run mein aa jaayegi.</div>`}
     ${imp.length?`<div style="font-size:14.5px;line-height:1.55;margin:10px 0">${imp.map(say).join("<br><br>")}</div>`:`<div class="s" style="margin:10px 0">Aaj koi group tezi se sudhar nahi raha.</div>`}
     <div class="mktab"><table><thead><tr><th>Group</th><th>Verdict</th><th class="n">Rank 5d→aaj</th><th class="n">50 DMA</th><th class="n">52W high</th><th class="n">RS</th><th class="n">Steam</th></tr></thead><tbody>
-    ${R.slice(0,THN).map(r=>`<tr><td style="white-space:normal;min-width:96px;max-width:120px;font-size:12px"><b>${esc(r.g)}</b> <span class="s">${r.n}</span></td>
+    ${R.slice(0,THN).map(r=>`<tr><td style="white-space:normal;min-width:96px;max-width:120px;font-size:12px"><b>${esc(r.g)}</b> <span class="s">${r.n}</span>${r.top?`<div class="s" style="font-size:10.5px;margin-top:2px">${r.top.slice(0,3).map(esc).join(" · ")}</div>`:''}</td>
       <td style="color:${VC[r.v]}">${VH[r.v]}</td>
       <td class="n" style="color:${r.rk<r.rk0?'var(--pos)':r.rk>r.rk0?'var(--neg)':'var(--muted)'}">${r.rk0} → ${r.rk}</td>
       <td class="n">${r.ab}% ${pts(r.abd)}</td><td class="n">${r.nr}% ${pts(r.nrd)}</td><td class="n">${r.rs}</td>
       <td class="n" style="color:${r.steam==="Holding"?'var(--pos)':'var(--weak)'}">${r.steam==="Holding"?"Tika":"Dheela"}</td></tr>`).join("")}
     </tbody></table></div>
     ${THN<N?`<button class="chip" style="margin-top:10px" onclick="thSet(${N})">Sabhi ${N} groups dikhao</button>`:`<button class="chip" style="margin-top:10px" onclick="thSet(10)">Kam dikhao</button>`}
-    <div class="s" style="margin-top:8px;line-height:1.5">Rank = 40% median RS + 30% 50 DMA ke upar % + 30% 52W high ke 5% andar %. Sudhar raha = rank 3+ upar ya 50 DMA % 10+ pts upar · Kamzor = ulta · Sabse aage = top 5 · Peeche = neeche ke 5. Steam: group ka equal-weight index apne 10 EMA ke upar = tika hua.</div>
+    <div class="s" style="margin-top:8px;line-height:1.5">Rank = 40% median RS + 30% 50 DMA ke upar % + 30% 52W high ke 5% andar %. Sudhar = rank ${Math.max(3,Math.floor(N/10))}+ upar ya 50 DMA % 10+ pts upar · Kamzor = ulta · Aage = top 5 · Peeche = neeche ke 5. Steam: group ka equal-weight index apne 10 EMA ke upar = tika hua. Group ke neeche sabse zyada RS wale 3 stocks.${fine&&S.fineSrc?` Chhote groups: ${esc(S.fineSrc)} ki classification.`:''}</div>
   </div>`;
 }
 
@@ -1590,6 +1594,84 @@ def load_wide_universe(base):
         wide.update(dict(zip(u.symbol, u.industry)))
     print(f"  wide universe for RS rating / market strength: {len(wide)} stocks")
     return wide
+FINE_FILE = os.path.join("docs", "industry_fine.csv")
+
+
+def load_fine_industries(symbols, budget_s=360, max_new=400):
+    """symbol -> fine industry group (NSE 'Industry' level, ~55 groups such as Aerospace & Defense).
+    Kept in docs/industry_fine.csv; each run only looks up symbols that are missing or older than 120 days,
+    first from NSE's quote API, then from Yahoo's industry field if NSE refuses. Returns (map, source)."""
+    import time
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, FINE_FILE)
+    cols = ["symbol", "nse", "yahoo", "date"]
+    cache = pd.read_csv(path, dtype=str).reindex(columns=cols) if os.path.exists(path) else pd.DataFrame(columns=cols)
+    cache = cache.drop_duplicates("symbol", keep="last").set_index("symbol")
+    today = datetime.now().strftime("%Y-%m-%d")
+    old = (pd.Timestamp(today) - pd.Timedelta(days=120)).strftime("%Y-%m-%d")
+    todo = [s for s in symbols if s not in cache.index or not isinstance(cache.at[s, "date"], str)
+            or cache.at[s, "date"] < old or (pd.isna(cache.at[s, "nse"]) and pd.isna(cache.at[s, "yahoo"]))]
+    todo = todo[:max_new]
+    t0, done, nse_ok, nse_fail = time.time(), 0, 0, 0
+    sess = None
+    if todo:
+        print(f"  fine industry lookup: {len(todo)} symbols to fetch ({len(cache)} cached)")
+        try:
+            import requests
+            sess = requests.Session()
+            sess.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                                 "(KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept": "application/json,text/html,*/*",
+                                 "Accept-Language": "en-US,en;q=0.9", "Referer": "https://www.nseindia.com/"})
+            sess.get("https://www.nseindia.com/", timeout=15)
+        except Exception as e:  # noqa: BLE001
+            print(f"  NSE session failed: {e}"); sess = None
+    for s in todo:
+        if time.time() - t0 > budget_s:
+            break
+        nse = yah = None
+        if sess is not None and nse_fail < 15:
+            try:
+                r = sess.get("https://www.nseindia.com/api/quote-equity", params={"symbol": s}, timeout=10)
+                if r.status_code == 401 or r.status_code == 403:
+                    sess.get("https://www.nseindia.com/", timeout=15)
+                    r = sess.get("https://www.nseindia.com/api/quote-equity", params={"symbol": s}, timeout=10)
+                ii = (r.json() or {}).get("industryInfo") or {}
+                nse = ii.get("industry") or ii.get("basicIndustry")
+                nse_ok += 1 if nse else 0
+                nse_fail = 0 if nse else nse_fail + 1
+            except Exception:  # noqa: BLE001
+                nse_fail += 1
+            time.sleep(0.3)
+        if not nse:
+            try:
+                import yfinance as yf
+                yah = (yf.Ticker(s + ".NS").info or {}).get("industry")
+            except Exception:  # noqa: BLE001
+                yah = None
+        prev = cache.loc[s] if s in cache.index else None
+        cache.loc[s] = [nse or (prev["nse"] if prev is not None else None),
+                        yah or (prev["yahoo"] if prev is not None else None), today]
+        done += 1
+    if todo:
+        print(f"  fine industry: fetched {done} ({nse_ok} from NSE) in {time.time() - t0:.0f}s")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        cache.reset_index().rename(columns={"index": "symbol"})[cols].to_csv(path, index=False)
+    sub = cache.reindex([s for s in symbols if s in cache.index])
+    n = max(1, len(symbols))
+    nse_cov, yah_cov = sub["nse"].notna().sum() / n, sub["yahoo"].notna().sum() / n
+    # one naming scheme only: NSE when it covers most stocks, else Yahoo
+    if nse_cov >= 0.6:
+        col, src = "nse", "NSE"
+    elif yah_cov >= 0.6:
+        col, src = "yahoo", "Yahoo"
+    else:
+        print(f"  fine industry coverage still low (NSE {nse_cov:.0%}, Yahoo {yah_cov:.0%}) - will fill over next runs")
+        return {}, None
+    m = {s: str(v) for s, v in sub[col].items() if isinstance(v, str) and v.strip()}
+    print(f"  fine industry groups from {src}: {len(m)} stocks, {len(set(m.values()))} groups")
+    return m, src
+
+
 POS_SETUPS = ("Base breakout", "Near 52W high", "Weekly uptrend")
 
 
@@ -1854,18 +1936,19 @@ def industry_themes(closes, highs, uni, lag=5, min_n=5):
         steam = "Holding" if idx.iloc[-1] >= idx.ewm(span=10, adjust=False).mean().iloc[-1] else "Fading"
         rows.append({"g": str(g), "n": len(m), "rs": round(rs1), "ab": round(ab1), "abd": round(ab1 - ab0), "nr": round(nr1),
                      "nrd": round(nr1 - nr0), "sc": 0.4 * rs1 + 0.3 * ab1 + 0.3 * nr1, "sc0": 0.4 * rs0 + 0.3 * ab0 + 0.3 * nr0,
-                     "steam": steam})
+                     "steam": steam, "top": [x for x in now[0][m].sort_values(ascending=False).index[:4]]})
     if not rows:
         return []
     for key, rk in (("sc", "rk"), ("sc0", "rk0")):
         for i, r in enumerate(sorted(rows, key=lambda r: -r[key]), 1):
             r[rk] = i
     N = len(rows)
+    jump = max(3, N // 10)                          # 3 ranks for ~20 groups, 5 for ~50
     for r in rows:
         up = r["rk0"] - r["rk"]
-        if up <= -3 or r["abd"] <= -10:
+        if up <= -jump or r["abd"] <= -10:
             r["v"] = "Weakening"
-        elif up >= 3 or r["abd"] >= 10:
+        elif up >= jump or r["abd"] >= 10:
             r["v"] = "Improving"
         elif r["rk"] <= 5:
             r["v"] = "Leading"
@@ -1915,6 +1998,13 @@ def strategy_signals(period="2y"):
         themes = industry_themes(wcl, whi, wide)
     except Exception as e:  # noqa: BLE001
         print(f"  industry themes skipped: {e}"); themes = []
+    themes_fine, fine_src = [], None
+    try:
+        fine, fine_src = load_fine_industries(list(wcl.columns))
+        if fine:
+            themes_fine = industry_themes(wcl, whi, fine, min_n=4)
+    except Exception as e:  # noqa: BLE001
+        print(f"  fine industry themes skipped: {e}")
 
     # industry rotation on equal-weight industry indices (as in the backtest)
     groups = {}
@@ -1980,7 +2070,7 @@ def strategy_signals(period="2y"):
         "hist": [{"d": f"{d:%Y-%m-%d}", "p20": round(r.p20, 1), "p50": round(r.p50, 1), "p200": round(r.p200, 1)}
                  for d, r in hist.iterrows()],
         "pivotOn": bool(p200.iloc[-1] >= 50), "posOn": bool(p20.iloc[-1] >= 50),
-        "mkt": mkt, "mhead": mhead, "rsr": rsr, "themes": themes, "wideN": int(wcl.shape[1]),
+        "mkt": mkt, "mhead": mhead, "rsr": rsr, "themes": themes, "themesFine": themes_fine, "fineSrc": fine_src, "wideN": int(wcl.shape[1]),
         "pivot": piv, "pos": pos, "watch": watch[:40], "exits": exits, "vcp": vcp, "wp": wp,
         "industries": [{"ind": k, "q": r["Quadrant"], "sig": r["Signal"]} for k, r in iq.iterrows()],
     }
