@@ -4,7 +4,7 @@ Breadth: 20 DMA 48.4% | 50 DMA 57.1% | 200 DMA 49.0%
 Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadth filter
 
 --- PIVOT BREAKOUT + VCP: equity Rs 509,569  (+1.9% since start)  cash Rs 137,692
-  BUY-STOP ACMESOLAR x ~174 above 437.04 tomorrow, stop ~410.41  [Power, RS 2.1%, VCP 23.2/9.4/6.1%]
+  BUY-STOP ACMESOLAR x ~175 above 437.04 tomorrow, stop ~411.92  [Power, RS 1.9%, VCP 23.2/9.4/6.1%]
   Open positions: 8
     ABDL            52 @    784.25 (2026-11-17)  now    876.10  +11.7%  stop    690.14  50 EMA    752.67
     CRAFTSMAN        3 @  11838.00 (2026-11-20)  now  12164.00   +2.8%  stop  10498.40  50 EMA  11175.32
@@ -31,7 +31,7 @@ Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadt
     WELSPUNLIV     152 @    265.62 (2026-11-05)  now    283.90   +6.9%  stop    232.82  50 EMA    244.92
 
 --- WEDGE POP: equity Rs 513,810  (+2.8% since start)  cash Rs 70,458
-  No orders for tomorrow.
+  BUY  SAGILITY x ~1334 at tomorrow's open (close 47.1), stop 43.23  [Information Technology, RS 2.2%, Wedge Pop]
   Open positions: 9
     ADANIPORTS      12 @   1913.00 (2026-12-03)  now   1917.00   +0.2%  stop   1836.37  10 & 20 EMA   1890.06
     FSL            265 @    287.65 (2026-12-04)  now    292.25   +1.6%  stop    270.64  10 & 20 EMA    284.00
