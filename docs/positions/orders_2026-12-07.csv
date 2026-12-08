@@ -1,3 +1,5 @@
 book,action,symbol,qty,stop,note
-pivot,BUY-STOP,ACMESOLAR,175,411.92,only if price trades above 437.04; stop = fill - 2xATR (max 10%)
-wedgepop,BUY,SAGILITY,1334,43.23,skip if it opens at/below 43.23
+pivot,BUY-STOP,ACMESOLAR,176,413.13,only if price trades above 437.04; stop = fill - 2xATR (max 10%)
+pivot,BUY,CPPLUS,9,3981.65,skip if it opens at/below 3981.65
+wedgepop,SELL,PTCIL,3,,close < 10 & 20 EMA
+wedgepop,BUY,HEROMOTOCO,13,5258.57,skip if it opens at/below 5258.57
