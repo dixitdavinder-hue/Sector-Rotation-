@@ -1,5 +1,5 @@
 {
- "cash": 70457.61471635444,
+ "cash": 5985.928716354436,
  "start_capital": 500000,
  "positions": {
   "GESHIP": {
@@ -82,20 +82,31 @@
    "industry": "Services",
    "rule": "wedge",
    "setup": "wp"
+  },
+  "SAGILITY": {
+   "qty": 1369,
+   "entry": 47.0,
+   "stop": 43.23,
+   "entry_date": "2026-12-08",
+   "industry": "Information Technology",
+   "rule": "wedge",
+   "setup": "wp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "SAGILITY",
-   "stop": 43.23,
-   "est_price": 47.1,
-   "est_qty": 1334,
-   "industry": "Information Technology",
-   "info": "RS 2.2%, Wedge Pop",
+   "symbol": "HEROMOTOCO",
+   "stop": 5258.57,
+   "est_price": 5575.0,
+   "est_qty": 13,
+   "industry": "Automobile and Auto Components",
+   "info": "RS 6.2%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
  ],
- "pending_sells": {},
- "last_date": "2026-12-07"
+ "pending_sells": {
+  "PTCIL": "close < 10 & 20 EMA"
+ },
+ "last_date": "2026-12-08"
 }

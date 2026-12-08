@@ -78,18 +78,28 @@
  "pending_buys": [
   {
    "symbol": "ACMESOLAR",
-   "stop": 411.92,
+   "stop": 413.13,
    "est_price": 437.04,
-   "est_qty": 175,
+   "est_qty": 176,
    "industry": "Power",
-   "info": "RS 1.9%, VCP 23.2/9.4/6.1%",
+   "info": "RS 1.3%, VCP 23.2/9.4/6.1%",
    "rule": "sma50",
    "setup": "vcp",
    "type": "stop",
    "level": 437.04,
-   "atr": 12.56
+   "atr": 11.96
+  },
+  {
+   "symbol": "CPPLUS",
+   "stop": 3981.65,
+   "est_price": 4524.6,
+   "est_qty": 9,
+   "industry": "Capital Goods",
+   "info": "RS 21.8%",
+   "rule": "ema50",
+   "setup": "pivot"
   }
  ],
  "pending_sells": {},
- "last_date": "2026-12-07"
+ "last_date": "2026-12-08"
 }
