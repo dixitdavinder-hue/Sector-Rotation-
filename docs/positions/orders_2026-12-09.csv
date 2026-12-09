@@ -1,0 +1,4 @@
+book,action,symbol,qty,stop,note
+pivot,BUY-STOP,ACMESOLAR,177,413.34,only if price trades above 437.04; stop = fill - 2xATR (max 10%)
+wedgepop,SELL,HEROMOTOCO,13,,close < 10 & 20 EMA
+wedgepop,BUY,BSOFT,180,282.68,skip if it opens at/below 282.68

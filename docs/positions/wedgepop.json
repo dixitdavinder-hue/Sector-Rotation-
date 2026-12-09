@@ -1,5 +1,5 @@
 {
- "cash": 5985.928716354436,
+ "cash": 8104.774716354426,
  "start_capital": 500000,
  "positions": {
   "GESHIP": {
@@ -26,15 +26,6 @@
    "stop": 5739.16,
    "entry_date": "2026-11-23",
    "industry": "Information Technology",
-   "rule": "wedge",
-   "setup": "wp"
-  },
-  "PTCIL": {
-   "qty": 3,
-   "entry": 24880.0,
-   "stop": 23342.7,
-   "entry_date": "2026-11-25",
-   "industry": "Capital Goods",
    "rule": "wedge",
    "setup": "wp"
   },
@@ -91,22 +82,31 @@
    "industry": "Information Technology",
    "rule": "wedge",
    "setup": "wp"
+  },
+  "HEROMOTOCO": {
+   "qty": 13,
+   "entry": 5564.0,
+   "stop": 5258.57,
+   "entry_date": "2026-12-09",
+   "industry": "Automobile and Auto Components",
+   "rule": "wedge",
+   "setup": "wp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "HEROMOTOCO",
-   "stop": 5258.57,
-   "est_price": 5575.0,
-   "est_qty": 13,
-   "industry": "Automobile and Auto Components",
-   "info": "RS 6.2%, Wedge Pop",
+   "symbol": "BSOFT",
+   "stop": 282.68,
+   "est_price": 310.75,
+   "est_qty": 180,
+   "industry": "Information Technology",
+   "info": "RS 9.5%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
  ],
  "pending_sells": {
-  "PTCIL": "close < 10 & 20 EMA"
+  "HEROMOTOCO": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-08"
+ "last_date": "2026-12-09"
 }
