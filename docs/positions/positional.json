@@ -77,6 +77,8 @@
   }
  },
  "pending_buys": [],
- "pending_sells": {},
- "last_date": "2026-12-09"
+ "pending_sells": {
+  "TVSMOTOR": "close < 50 EMA"
+ },
+ "last_date": "2026-12-10"
 }

@@ -1,0 +1,8 @@
+book,action,symbol,qty,stop,note
+positional,SELL,TVSMOTOR,8,,close < 50 EMA
+wedgepop,SELL,ADANIPORTS,12,,close < 10 & 20 EMA
+wedgepop,SELL,SAGILITY,1369,,close < 10 & 20 EMA
+wedgepop,SELL,BSOFT,185,,close < 10 & 20 EMA
+wedgepop,BUY,BAJAJHLDNG,6,11312.16,skip if it opens at/below 11312.16
+wedgepop,BUY,APOLLOTYRE,170,407.95,skip if it opens at/below 407.95
+wedgepop,BUY,PIDILITIND,8,1525.34,skip if it opens at/below 1525.34

@@ -1,5 +1,5 @@
 {
- "cash": 8104.774716354426,
+ "cash": 20829.414716354426,
  "start_capital": 500000,
  "positions": {
   "GESHIP": {
@@ -83,40 +83,52 @@
    "rule": "wedge",
    "setup": "wp"
   },
-  "HEROMOTOCO": {
-   "qty": 13,
-   "entry": 5564.0,
-   "stop": 5258.57,
-   "entry_date": "2026-12-09",
-   "industry": "Automobile and Auto Components",
+  "BSOFT": {
+   "qty": 185,
+   "entry": 310.0,
+   "stop": 282.68,
+   "entry_date": "2026-12-10",
+   "industry": "Information Technology",
    "rule": "wedge",
    "setup": "wp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "BSOFT",
-   "stop": 282.68,
-   "est_price": 310.75,
-   "est_qty": 180,
-   "industry": "Information Technology",
-   "info": "RS 9.5%, Wedge Pop",
+   "symbol": "BAJAJHLDNG",
+   "stop": 11312.16,
+   "est_price": 11833.0,
+   "est_qty": 6,
+   "industry": "Financial Services",
+   "info": "RS 9.9%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   },
   {
-   "symbol": "JINDALSTEL",
-   "stop": 1083.75,
-   "est_price": 1151.9,
-   "est_qty": 66,
-   "industry": "Metals & Mining",
-   "info": "RS 1.8%, Wedge Pop",
+   "symbol": "APOLLOTYRE",
+   "stop": 407.95,
+   "est_price": 435.7,
+   "est_qty": 170,
+   "industry": "Automobile and Auto Components",
+   "info": "RS 4.8%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  },
+  {
+   "symbol": "PIDILITIND",
+   "stop": 1525.34,
+   "est_price": 1599.8,
+   "est_qty": 8,
+   "industry": "Chemicals",
+   "info": "RS 2.8%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
  ],
  "pending_sells": {
-  "HEROMOTOCO": "close < 10 & 20 EMA"
+  "ADANIPORTS": "close < 10 & 20 EMA",
+  "SAGILITY": "close < 10 & 20 EMA",
+  "BSOFT": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-09"
+ "last_date": "2026-12-10"
 }
