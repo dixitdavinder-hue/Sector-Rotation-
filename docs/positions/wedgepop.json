@@ -103,6 +103,16 @@
    "info": "RS 9.5%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
+  },
+  {
+   "symbol": "JINDALSTEL",
+   "stop": 1083.75,
+   "est_price": 1151.9,
+   "est_qty": 66,
+   "industry": "Metals & Mining",
+   "info": "RS 1.8%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
   }
  ],
  "pending_sells": {

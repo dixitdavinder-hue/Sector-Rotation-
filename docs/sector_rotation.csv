@@ -1,15 +1,15 @@
 ,Sector,Quadrant,Prev wk,4 wks ago,Signal,Score,RS-Ratio,RS-Mom,Heading°,Tail speed,Rel 1M %,Rel 3M %,Rel 6M %,Mansfield RS,>50DMA,Fresh rotation
-1,Pharma,Leading,Improving,Lagging,OUTPERFORMING - strong,78.0,100.54,101.44,62,3.05,5.05,6.14,13.58,14.92,Yes,Yes
-2,PSU Bank,Leading,Leading,Leading,OUTPERFORMING - momentum cooling,66.1,101.52,100.05,281,0.97,10.04,6.43,7.22,6.64,Yes,
-3,Bank,Leading,Leading,Lagging,OUTPERFORMING - momentum cooling,65.1,101.41,100.27,324,0.91,5.09,3.43,6.64,4.94,Yes,Yes
-4,FMCG,Improving,Improving,Lagging,Watch - turning up,61.6,99.54,100.61,30,1.24,1.57,-1.3,-9.87,-6.0,Yes,Yes
-5,Fin Services,Weakening,Leading,Leading,Losing leadership - book/trim,58.6,101.27,99.91,287,0.74,1.74,1.82,3.73,2.07,Yes,Yes
-6,Realty,Leading,Leading,Improving,OUTPERFORMING - strong,55.1,100.83,100.42,333,1.33,1.33,-4.88,13.46,5.62,Yes,Yes
-7,IT,Lagging,Lagging,Weakening,UNDERPERFORMING - avoid,54.7,99.81,99.97,110,0.84,2.84,5.85,10.37,4.53,Yes,Yes
-8,PSE,Improving,Improving,Lagging,Watch - turning up,49.2,98.59,100.91,63,1.05,-3.34,-10.1,-17.0,-9.31,Yes,Yes
-9,Energy,Improving,Improving,Lagging,Watch - turning up,48.0,98.59,100.7,64,0.76,-3.52,-11.59,-19.19,-7.51,Yes,Yes
-10,Consumption,Improving,Improving,Improving,Watch - turning up,45.8,99.07,100.36,289,0.82,-0.35,-2.07,-0.76,-0.06,Yes,
-11,MNC,Improving,Improving,Improving,Watch - turning up,43.3,98.99,100.76,319,0.76,-0.44,-11.31,-12.2,-6.03,Yes,
-12,Metal,Improving,Improving,Improving,Watch - turning up,36.4,98.42,100.87,82,0.25,-9.56,-19.0,-19.83,-9.11,No,
-13,Auto,Lagging,Improving,Improving,UNDERPERFORMING - avoid,35.6,98.59,99.61,252,1.67,-2.12,-6.67,-2.25,-2.02,Yes,Yes
-14,Infra,Lagging,Lagging,Improving,UNDERPERFORMING - avoid,33.2,98.06,99.94,199,0.61,-3.82,-6.04,-8.43,-4.47,Yes,Yes
+1,Pharma,Leading,Improving,Lagging,OUTPERFORMING - strong,77.5,100.51,101.43,62,3.02,4.85,5.93,13.34,14.71,Yes,Yes
+2,Bank,Leading,Leading,Lagging,OUTPERFORMING - momentum cooling,64.9,101.4,100.25,323,0.9,4.96,3.3,6.5,4.83,Yes,Yes
+3,FMCG,Improving,Improving,Lagging,LIKELY TO OUTPERFORM - early,64.6,99.67,100.76,32,1.44,2.56,-0.28,-8.88,-5.11,Yes,Yes
+4,PSU Bank,Weakening,Leading,Leading,Losing leadership - book/trim,64.6,101.42,100.0,275,1.01,8.63,5.01,5.74,5.33,Yes,Yes
+5,Realty,Leading,Leading,Improving,OUTPERFORMING - strong,58.9,101.0,100.58,342,1.43,2.77,-3.45,15.17,7.06,Yes,Yes
+6,Fin Services,Weakening,Leading,Leading,Losing leadership - book/trim,58.9,101.29,99.93,289,0.74,1.85,1.93,3.84,2.18,Yes,Yes
+7,IT,Lagging,Lagging,Weakening,UNDERPERFORMING - avoid,51.8,99.72,99.9,117,0.81,1.47,4.38,8.79,3.2,Yes,Yes
+8,PSE,Improving,Improving,Lagging,Watch - turning up,50.2,98.62,100.94,62,1.09,-2.83,-9.6,-16.5,-8.86,Yes,Yes
+9,Energy,Improving,Improving,Lagging,Watch - turning up,49.0,98.63,100.74,63,0.81,-2.8,-10.89,-18.51,-6.86,Yes,Yes
+10,Consumption,Improving,Improving,Improving,Watch - turning up,46.0,99.08,100.38,290,0.8,-0.32,-2.03,-0.72,-0.03,Yes,
+11,MNC,Improving,Improving,Improving,Watch - turning up,44.5,99.03,100.83,324,0.75,0.27,-10.62,-11.5,-5.39,Yes,
+12,Auto,Lagging,Improving,Improving,UNDERPERFORMING - avoid,38.0,98.71,99.79,255,1.47,-1.48,-6.02,-1.56,-1.41,Yes,Yes
+13,Metal,Improving,Improving,Improving,Watch - turning up,36.6,98.43,100.88,79,0.27,-8.97,-18.43,-19.24,-8.55,No,
+14,Infra,Lagging,Lagging,Improving,UNDERPERFORMING - avoid,34.0,98.09,99.98,196,0.57,-3.5,-5.71,-8.09,-4.17,Yes,Yes

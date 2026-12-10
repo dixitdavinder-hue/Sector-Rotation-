@@ -1,5 +1,6 @@
 book,action,symbol,qty,stop,note
-pivot,BUY-STOP,ACMESOLAR,176,413.13,only if price trades above 437.04; stop = fill - 2xATR (max 10%)
-pivot,BUY,CPPLUS,9,3981.65,skip if it opens at/below 3981.65
-wedgepop,SELL,PTCIL,3,,close < 10 & 20 EMA
-wedgepop,BUY,HEROMOTOCO,13,5258.57,skip if it opens at/below 5258.57
+pivot,BUY-STOP,ACMESOLAR,177,413.34,only if price trades above 437.04; stop = fill - 2xATR (max 10%)
+pivot,BUY,NYKAA,207,347.55,skip if it opens at/below 347.55
+wedgepop,SELL,HEROMOTOCO,13,,close < 10 & 20 EMA
+wedgepop,BUY,BSOFT,180,282.68,skip if it opens at/below 282.68
+wedgepop,BUY,JINDALSTEL,66,1083.75,skip if it opens at/below 1083.75
