@@ -1,5 +1,5 @@
 {
- "cash": 20829.414716354426,
+ "cash": 825.748307113694,
  "start_capital": 500000,
  "positions": {
   "GESHIP": {
@@ -56,15 +56,6 @@
    "rule": "wedge",
    "setup": "wp"
   },
-  "ADANIPORTS": {
-   "qty": 12,
-   "entry": 1913.0,
-   "stop": 1836.37,
-   "entry_date": "2026-12-03",
-   "industry": "Services",
-   "rule": "wedge",
-   "setup": "wp"
-  },
   "FSL": {
    "qty": 265,
    "entry": 287.65,
@@ -74,61 +65,38 @@
    "rule": "wedge",
    "setup": "wp"
   },
-  "SAGILITY": {
-   "qty": 1369,
-   "entry": 47.0,
-   "stop": 43.23,
-   "entry_date": "2026-12-08",
-   "industry": "Information Technology",
-   "rule": "wedge",
-   "setup": "wp"
-  },
-  "BSOFT": {
-   "qty": 185,
-   "entry": 310.0,
-   "stop": 282.68,
-   "entry_date": "2026-12-10",
-   "industry": "Information Technology",
-   "rule": "wedge",
-   "setup": "wp"
-  }
- },
- "pending_buys": [
-  {
-   "symbol": "BAJAJHLDNG",
+  "BAJAJHLDNG": {
+   "qty": 6,
+   "entry": 11833.0,
    "stop": 11312.16,
-   "est_price": 11833.0,
-   "est_qty": 6,
+   "entry_date": "2026-12-11",
    "industry": "Financial Services",
-   "info": "RS 9.9%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   },
-  {
-   "symbol": "APOLLOTYRE",
+  "APOLLOTYRE": {
+   "qty": 169,
+   "entry": 435.7,
    "stop": 407.95,
-   "est_price": 435.7,
-   "est_qty": 170,
+   "entry_date": "2026-12-11",
    "industry": "Automobile and Auto Components",
-   "info": "RS 4.8%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   },
-  {
-   "symbol": "PIDILITIND",
+  "PIDILITIND": {
+   "qty": 8,
+   "entry": 1602.0,
    "stop": 1525.34,
-   "est_price": 1599.8,
-   "est_qty": 8,
+   "entry_date": "2026-12-11",
    "industry": "Chemicals",
-   "info": "RS 2.8%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
- ],
- "pending_sells": {
-  "ADANIPORTS": "close < 10 & 20 EMA",
-  "SAGILITY": "close < 10 & 20 EMA",
-  "BSOFT": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-10"
+ "pending_buys": [],
+ "pending_sells": {
+  "GESHIP": "close < 10 & 20 EMA",
+  "NHPC": "close < 10 & 20 EMA"
+ },
+ "last_date": "2026-12-11"
 }

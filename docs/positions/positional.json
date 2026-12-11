@@ -1,5 +1,5 @@
 {
- "cash": 115359.3141,
+ "cash": 149835.0252796875,
  "start_capital": 500000,
  "positions": {
   "ATHERENERG": {
@@ -61,13 +61,6 @@
     "2026-11-30"
    ]
   },
-  "TVSMOTOR": {
-   "qty": 8,
-   "entry": 4390.0,
-   "stop": 3811.46,
-   "entry_date": "2026-11-05",
-   "industry": "Automobile and Auto Components"
-  },
   "WELSPUNLIV": {
    "qty": 152,
    "entry": 265.62,
@@ -77,8 +70,6 @@
   }
  },
  "pending_buys": [],
- "pending_sells": {
-  "TVSMOTOR": "close < 50 EMA"
- },
- "last_date": "2026-12-10"
+ "pending_sells": {},
+ "last_date": "2026-12-11"
 }

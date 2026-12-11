@@ -1,0 +1,3 @@
+book,action,symbol,qty,stop,note
+wedgepop,SELL,GESHIP,36,,close < 10 & 20 EMA
+wedgepop,SELL,NHPC,5,,close < 10 & 20 EMA
