@@ -93,7 +93,18 @@
    "setup": "wp"
   }
  },
- "pending_buys": [],
+ "pending_buys": [
+  {
+   "symbol": "UCOBANK",
+   "stop": 23.5,
+   "est_price": 24.55,
+   "est_qty": 2426,
+   "industry": "Financial Services",
+   "info": "RS 1.8%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  }
+ ],
  "pending_sells": {
   "GESHIP": "close < 10 & 20 EMA",
   "NHPC": "close < 10 & 20 EMA"
