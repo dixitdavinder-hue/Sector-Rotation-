@@ -35,6 +35,7 @@ Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadt
 --- WEDGE POP: equity Rs 500,435  (+0.1% since start)  cash Rs 826
   SELL GESHIP x 36 at tomorrow's open  (close < 10 & 20 EMA)
   SELL NHPC x 5 at tomorrow's open  (close < 10 & 20 EMA)
+  BUY  UCOBANK x ~2426 at tomorrow's open (close 24.55), stop 23.5  [Financial Services, RS 1.8%, Wedge Pop]
   Open positions: 10
     APOLLOTYRE     169 @    435.70 (2026-12-11)  now    456.80   +4.8%  stop    407.95  10 & 20 EMA    423.40
     BAJAJHLDNG       6 @  11833.00 (2026-12-11)  now  12175.00   +2.9%  stop  11312.16  10 & 20 EMA  11698.77

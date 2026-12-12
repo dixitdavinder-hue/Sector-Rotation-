@@ -1,3 +1,4 @@
 book,action,symbol,qty,stop,note
 wedgepop,SELL,GESHIP,36,,close < 10 & 20 EMA
 wedgepop,SELL,NHPC,5,,close < 10 & 20 EMA
+wedgepop,BUY,UCOBANK,2426,23.5,skip if it opens at/below 23.5
