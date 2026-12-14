@@ -1,0 +1,4 @@
+book,action,symbol,qty,stop,note
+wedgepop,SELL,UCOBANK,2412,,close < 10 & 20 EMA
+wedgepop,BUY,LODHA,42,1141.76,skip if it opens at/below 1141.76
+wedgepop,BUY,MGL,4,1040.07,skip if it opens at/below 1040.07

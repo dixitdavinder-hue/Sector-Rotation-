@@ -1,16 +1,7 @@
 {
- "cash": 825.748307113694,
+ "cash": 14.790181381271395,
  "start_capital": 500000,
  "positions": {
-  "GESHIP": {
-   "qty": 36,
-   "entry": 1526.1,
-   "stop": 1387.93,
-   "entry_date": "2026-11-16",
-   "industry": "Services",
-   "rule": "wedge",
-   "setup": "wp"
-  },
   "VIJAYA": {
    "qty": 48,
    "entry": 1490.0,
@@ -44,15 +35,6 @@
    "stop": 842.52,
    "entry_date": "2026-12-01",
    "industry": "Automobile and Auto Components",
-   "rule": "wedge",
-   "setup": "wp"
-  },
-  "NHPC": {
-   "qty": 5,
-   "entry": 80.35,
-   "stop": 74.48,
-   "entry_date": "2026-12-01",
-   "industry": "Power",
    "rule": "wedge",
    "setup": "wp"
   },
@@ -91,23 +73,41 @@
    "industry": "Chemicals",
    "rule": "wedge",
    "setup": "wp"
+  },
+  "UCOBANK": {
+   "qty": 2412,
+   "entry": 24.34,
+   "stop": 23.5,
+   "entry_date": "2026-12-14",
+   "industry": "Financial Services",
+   "rule": "wedge",
+   "setup": "wp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "UCOBANK",
-   "stop": 23.5,
-   "est_price": 24.55,
-   "est_qty": 2426,
-   "industry": "Financial Services",
-   "info": "RS 1.8%, Wedge Pop",
+   "symbol": "LODHA",
+   "stop": 1141.76,
+   "est_price": 1259.2,
+   "est_qty": 42,
+   "industry": "Realty",
+   "info": "RS 9.1%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  },
+  {
+   "symbol": "MGL",
+   "stop": 1040.07,
+   "est_price": 1117.7,
+   "est_qty": 4,
+   "industry": "Oil Gas & Consumable Fuels",
+   "info": "RS 4.2%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
  ],
  "pending_sells": {
-  "GESHIP": "close < 10 & 20 EMA",
-  "NHPC": "close < 10 & 20 EMA"
+  "UCOBANK": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-11"
+ "last_date": "2026-12-14"
 }
