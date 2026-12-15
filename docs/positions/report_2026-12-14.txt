@@ -32,20 +32,19 @@ Pivot breakout filter: ON | Positional filter: OFF | VCP + Wedge Pop: no breadth
     WELSPUNLIV     152 @    265.62 (2026-11-05)  now    284.60   +7.1%  stop    232.82  50 EMA    253.93
   Closed trades: 1, won 0%, P&L Rs -715
 
---- WEDGE POP: equity Rs 501,257  (+0.3% since start)  cash Rs 15
-  SELL UCOBANK x 2412 at tomorrow's open  (close < 10 & 20 EMA)
-  BUY  LODHA x ~42 at tomorrow's open (close 1259.2), stop 1141.76  [Realty, RS 9.1%, Wedge Pop]
-  BUY  MGL x ~4 at tomorrow's open (close 1117.7), stop 1040.07  [Oil Gas & Consumable Fuels, RS 4.2%, Wedge Pop]
-  Open positions: 9
+--- WEDGE POP: equity Rs 501,188  (+0.2% since start)  cash Rs 1,045
+  No orders for tomorrow.
+  Open positions: 10
     APOLLOTYRE     169 @    435.70 (2026-12-11)  now    462.50   +6.2%  stop    407.95  10 & 20 EMA    427.12
     BAJAJHLDNG       6 @  11833.00 (2026-12-11)  now  12090.00   +2.2%  stop  11312.16  10 & 20 EMA  11736.03
     FSL            265 @    287.65 (2026-12-04)  now    294.15   +2.3%  stop    270.64  10 & 20 EMA    289.40
     HAL              9 @   5090.00 (2026-11-30)  now   5490.50   +7.9%  stop   4718.69  10 & 20 EMA   5261.96
+    LODHA           44 @   1255.60 (2026-12-15)  now   1259.20   +0.3%  stop   1141.76  10 & 20 EMA   1208.85
+    MGL              1 @   1117.80 (2026-12-15)  now   1117.70   -0.0%  stop   1040.07  10 & 20 EMA   1082.68
     PERSISTENT      11 @   6159.50 (2026-11-23)  now   6375.00   +3.5%  stop   5739.16  10 & 20 EMA   6231.22
     PIDILITIND       8 @   1602.00 (2026-12-11)  now   1644.70   +2.7%  stop   1525.34  10 & 20 EMA   1582.69
     SONACOMS         4 @    918.90 (2026-12-01)  now    980.00   +6.6%  stop    842.52  10 & 20 EMA    940.63
-    UCOBANK       2412 @     24.34 (2026-12-14)  now     23.89   -1.8%  stop     23.50  10 & 20 EMA     24.23
     VIJAYA          48 @   1490.00 (2026-11-17)  now   1632.30   +9.6%  stop   1388.03  10 & 20 EMA   1572.89
-  Closed trades: 15, won 13%, P&L Rs -17,880
+  Closed trades: 16, won 12%, P&L Rs -19,198
 
-TOTAL: Rs 1,551,266 on Rs 1,500,000  (+3.4%)
+TOTAL: Rs 1,551,197 on Rs 1,500,000  (+3.4%)
