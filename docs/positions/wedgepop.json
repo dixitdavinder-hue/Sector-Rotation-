@@ -1,5 +1,5 @@
 {
- "cash": 14.790181381271395,
+ "cash": 1045.295979599048,
  "start_capital": 500000,
  "positions": {
   "VIJAYA": {
@@ -74,40 +74,26 @@
    "rule": "wedge",
    "setup": "wp"
   },
-  "UCOBANK": {
-   "qty": 2412,
-   "entry": 24.34,
-   "stop": 23.5,
-   "entry_date": "2026-12-14",
-   "industry": "Financial Services",
-   "rule": "wedge",
-   "setup": "wp"
-  }
- },
- "pending_buys": [
-  {
-   "symbol": "LODHA",
+  "LODHA": {
+   "qty": 44,
+   "entry": 1255.6,
    "stop": 1141.76,
-   "est_price": 1259.2,
-   "est_qty": 42,
+   "entry_date": "2026-12-15",
    "industry": "Realty",
-   "info": "RS 9.1%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   },
-  {
-   "symbol": "MGL",
+  "MGL": {
+   "qty": 1,
+   "entry": 1117.8,
    "stop": 1040.07,
-   "est_price": 1117.7,
-   "est_qty": 4,
+   "entry_date": "2026-12-15",
    "industry": "Oil Gas & Consumable Fuels",
-   "info": "RS 4.2%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
- ],
- "pending_sells": {
-  "UCOBANK": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-14"
+ "pending_buys": [],
+ "pending_sells": {},
+ "last_date": "2026-12-15"
 }
