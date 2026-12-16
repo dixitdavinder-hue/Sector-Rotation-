@@ -113,6 +113,16 @@
    "info": "RS 5.1%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
+  },
+  {
+   "symbol": "PGEL",
+   "stop": 537.75,
+   "est_price": 570.0,
+   "est_qty": 130,
+   "industry": "Consumer Durables",
+   "info": "RS 6.4%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
   }
  ],
  "pending_sells": {
