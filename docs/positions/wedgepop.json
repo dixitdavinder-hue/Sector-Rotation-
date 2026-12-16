@@ -93,7 +93,31 @@
    "setup": "wp"
   }
  },
- "pending_buys": [],
- "pending_sells": {},
- "last_date": "2026-12-15"
+ "pending_buys": [
+  {
+   "symbol": "BELRISE",
+   "stop": 230.34,
+   "est_price": 244.57,
+   "est_qty": 302,
+   "industry": "Automobile and Auto Components",
+   "info": "RS 8.9%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  },
+  {
+   "symbol": "BHEL",
+   "stop": 419.19,
+   "est_price": 447.05,
+   "est_qty": 161,
+   "industry": "Capital Goods",
+   "info": "RS 5.1%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  }
+ ],
+ "pending_sells": {
+  "VIJAYA": "close < 10 & 20 EMA",
+  "BAJAJHLDNG": "close < 10 & 20 EMA"
+ },
+ "last_date": "2026-12-16"
 }

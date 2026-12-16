@@ -1,0 +1,5 @@
+book,action,symbol,qty,stop,note
+wedgepop,SELL,VIJAYA,48,,close < 10 & 20 EMA
+wedgepop,SELL,BAJAJHLDNG,6,,close < 10 & 20 EMA
+wedgepop,BUY,BELRISE,302,230.34,skip if it opens at/below 230.34
+wedgepop,BUY,BHEL,161,419.19,skip if it opens at/below 419.19
