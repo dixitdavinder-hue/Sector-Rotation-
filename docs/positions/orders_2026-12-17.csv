@@ -1,0 +1,3 @@
+book,action,symbol,qty,stop,note
+wedgepop,SELL,PERSISTENT,11,,close < 10 & 20 EMA
+wedgepop,BUY,POWERINDIA,2,29919.65,skip if it opens at/below 29919.65
