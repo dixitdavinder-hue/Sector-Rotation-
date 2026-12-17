@@ -1,16 +1,16 @@
 PAPER TRADING  -  data up to 2026-12-16
 ================================================================
-Breadth: 20 DMA 38.0% | 50 DMA 54.5% | 200 DMA 48.8%
+Breadth: 20 DMA 39.4% | 50 DMA 54.5% | 200 DMA 48.4%
 Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadth filter
 
---- PIVOT BREAKOUT + VCP: equity Rs 505,791  (+1.2% since start)  cash Rs 39,734
+--- PIVOT BREAKOUT + VCP: equity Rs 507,043  (+1.4% since start)  cash Rs 39,734
   No orders for tomorrow.
   Open positions: 10
     ABDL            52 @    784.25 (2026-11-17)  now    831.00   +6.0%  stop    690.14  50 EMA    774.04
     CPPLUS           9 @   4535.80 (2026-12-09)  now   4351.50   -4.1%  stop   3981.65  50 EMA   4122.53
-    CRAFTSMAN        3 @  11838.00 (2026-11-20)  now  12957.00   +9.5%  stop  10498.40  50 EMA  11592.97
+    CRAFTSMAN        3 @  11838.00 (2026-11-20)  now  13296.00  +12.3%  stop  10498.40  50 EMA  11659.76
     CUPID           99 @    388.90 (2026-11-13)  now    445.90  +14.7%  stop    338.62  50 EMA    377.87
-    HONASA          84 @    495.65 (2026-11-13)  now    525.05   +5.9%  stop    436.17  50 EMA    502.94
+    HONASA          84 @    495.65 (2026-11-13)  now    527.85   +6.5%  stop    436.17  50 EMA    503.92
     ICICIBANK       25 @   1639.00 (2026-11-23)  now   1633.30   -0.3%  stop   1443.20  50 EMA   1551.08
     NYKAA          149 @    382.15 (2026-12-10)  now    376.10   -1.6%  stop    347.55  50 EMA    354.89
     SANSERA         10 @   4890.00 (2026-12-01)  now   5271.70   +7.8%  stop   4400.88  50 EMA   4694.24
@@ -18,37 +18,34 @@ Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadt
     WELSPUNLIV     162 @    267.00 (2026-11-23)  now    286.20   +7.2%  stop    236.53  50 EMA    256.60
   Closed trades: 3, won 0%, P&L Rs -13,664
 
---- POSITIONAL: equity Rs 541,302  (+8.3% since start)  cash Rs 149,835
+--- POSITIONAL: equity Rs 541,763  (+8.4% since start)  cash Rs 149,835
   No orders for tomorrow.
   Open positions: 9
     ATHERENERG      25 @   1818.00 (2026-11-05)  now   2050.10  +12.8%  stop   1619.20  50 EMA   1821.03
-    ENGINERSIN     126 @    304.20 (2026-11-05)  now    299.75   -1.5%  stop    264.75  50 EMA    292.80
-    GLENMARK        14 @   2538.00 (2026-11-05)  now   3083.10  +21.5%  stop   2204.14  50 EMA   2666.54
+    ENGINERSIN     126 @    304.20 (2026-11-05)  now    301.50   -0.9%  stop    264.75  50 EMA    293.15
+    GLENMARK        14 @   2538.00 (2026-11-05)  now   3125.20  +23.1%  stop   2204.14  50 EMA   2684.52
     LAURUSLABS      17 @   2328.30 (2026-11-05)  now   2662.00  +14.3%  stop   2044.94  50 EMA   2386.87
-    NAVINFLUOR       4 @   8890.00 (2026-11-05)  now  11776.00  +32.5%  stop   7730.80  50 EMA   9845.57
+    NAVINFLUOR       4 @   8890.00 (2026-11-05)  now  11689.00  +31.5%  stop   7730.80  50 EMA   9917.86
     PPLPHARMA      158 @    240.80 (2026-11-05)  now    268.72  +11.6%  stop    209.23  50 EMA    236.28
     SONACOMS        44 @    900.00 (2026-11-05)  now    981.00   +9.0%  stop    786.46  50 EMA    898.67
     TECHM           40 @    907.00 (2026-11-05)  now    945.00   +4.2%  stop    784.52  50 EMA    889.06
     WELSPUNLIV     152 @    265.62 (2026-11-05)  now    286.20   +7.7%  stop    232.82  50 EMA    256.60
   Closed trades: 1, won 0%, P&L Rs -715
 
---- WEDGE POP: equity Rs 494,399  (-1.1% since start)  cash Rs 1,045
-  SELL VIJAYA x 48 at tomorrow's open  (close < 10 & 20 EMA)
-  SELL BAJAJHLDNG x 6 at tomorrow's open  (close < 10 & 20 EMA)
-  BUY  BELRISE x ~302 at tomorrow's open (close 244.57), stop 230.34  [Automobile and Auto Components, RS 8.9%, Wedge Pop]
-  BUY  BHEL x ~161 at tomorrow's open (close 447.05), stop 419.19  [Capital Goods, RS 5.1%, Wedge Pop]
-  BUY  PGEL x ~130 at tomorrow's open (close 570.0), stop 537.75  [Consumer Durables, RS 6.4%, Wedge Pop]
+--- WEDGE POP: equity Rs 492,184  (-1.6% since start)  cash Rs 88
+  SELL PERSISTENT x 11 at tomorrow's open  (close < 10 & 20 EMA)
+  BUY  POWERINDIA x ~2 at tomorrow's open (close 32020.0), stop 29919.65  [Capital Goods, RS 3.0%, Wedge Pop]
   Open positions: 10
     APOLLOTYRE     169 @    435.70 (2026-12-11)  now    446.60   +2.5%  stop    407.95  10 & 20 EMA    431.41
-    BAJAJHLDNG       6 @  11833.00 (2026-12-11)  now  11972.00   +1.2%  stop  11312.16  10 & 20 EMA  11758.51
-    FSL            265 @    287.65 (2026-12-04)  now    290.65   +1.0%  stop    270.64  10 & 20 EMA    289.52
+    BELRISE        303 @    243.50 (2026-12-17)  now    244.57   +0.4%  stop    230.34  10 & 20 EMA    237.09
+    BHEL           160 @    449.50 (2026-12-17)  now    447.05   -0.5%  stop    419.19  10 & 20 EMA    432.44
+    FSL            265 @    287.65 (2026-12-04)  now    299.55   +4.1%  stop    270.64  10 & 20 EMA    290.48
     HAL              9 @   5090.00 (2026-11-30)  now   5485.00   +7.8%  stop   4718.69  10 & 20 EMA   5304.53
     LODHA           44 @   1255.60 (2026-12-15)  now   1249.00   -0.5%  stop   1141.76  10 & 20 EMA   1216.05
     MGL              1 @   1117.80 (2026-12-15)  now   1120.10   +0.2%  stop   1040.07  10 & 20 EMA   1089.44
-    PERSISTENT      11 @   6159.50 (2026-11-23)  now   6406.50   +4.0%  stop   5739.16  10 & 20 EMA   6247.92
-    PIDILITIND       8 @   1602.00 (2026-12-11)  now   1636.00   +2.1%  stop   1525.34  10 & 20 EMA   1587.77
+    PERSISTENT      11 @   6159.50 (2026-11-23)  now   6292.50   +2.2%  stop   5739.16  10 & 20 EMA   6252.16
+    PIDILITIND       8 @   1602.00 (2026-12-11)  now   1628.10   +1.6%  stop   1525.34  10 & 20 EMA   1591.61
     SONACOMS         4 @    918.90 (2026-12-01)  now    981.00   +6.8%  stop    842.52  10 & 20 EMA    949.50
-    VIJAYA          48 @   1490.00 (2026-11-17)  now   1585.40   +6.4%  stop   1388.03  10 & 20 EMA   1574.08
-  Closed trades: 16, won 12%, P&L Rs -19,198
+  Closed trades: 18, won 17%, P&L Rs -16,967
 
-TOTAL: Rs 1,541,491 on Rs 1,500,000  (+2.8%)
+TOTAL: Rs 1,540,991 on Rs 1,500,000  (+2.7%)
