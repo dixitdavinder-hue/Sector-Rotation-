@@ -1,16 +1,7 @@
 {
- "cash": 87.54421006779012,
+ "cash": 3559.4282100677883,
  "start_capital": 500000,
  "positions": {
-  "PERSISTENT": {
-   "qty": 11,
-   "entry": 6159.5,
-   "stop": 5739.16,
-   "entry_date": "2026-11-23",
-   "industry": "Information Technology",
-   "rule": "wedge",
-   "setup": "wp"
-  },
   "HAL": {
    "qty": 9,
    "entry": 5090.0,
@@ -91,22 +82,18 @@
    "industry": "Capital Goods",
    "rule": "wedge",
    "setup": "wp"
-  }
- },
- "pending_buys": [
-  {
-   "symbol": "POWERINDIA",
+  },
+  "POWERINDIA": {
+   "qty": 2,
+   "entry": 32330.0,
    "stop": 29919.65,
-   "est_price": 32020.0,
-   "est_qty": 2,
+   "entry_date": "2026-12-18",
    "industry": "Capital Goods",
-   "info": "RS 3.0%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
- ],
- "pending_sells": {
-  "PERSISTENT": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-17"
+ "pending_buys": [],
+ "pending_sells": {},
+ "last_date": "2026-12-18"
 }
