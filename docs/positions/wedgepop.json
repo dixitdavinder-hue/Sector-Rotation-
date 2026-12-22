@@ -1,5 +1,5 @@
 {
- "cash": 3559.4282100677883,
+ "cash": 30544.0032100678,
  "start_capital": 500000,
  "positions": {
   "HAL": {
@@ -26,15 +26,6 @@
    "stop": 270.64,
    "entry_date": "2026-12-04",
    "industry": "Services",
-   "rule": "wedge",
-   "setup": "wp"
-  },
-  "APOLLOTYRE": {
-   "qty": 169,
-   "entry": 435.7,
-   "stop": 407.95,
-   "entry_date": "2026-12-11",
-   "industry": "Automobile and Auto Components",
    "rule": "wedge",
    "setup": "wp"
   },
@@ -91,22 +82,21 @@
    "industry": "Capital Goods",
    "rule": "wedge",
    "setup": "wp"
-  }
- },
- "pending_buys": [
-  {
-   "symbol": "ENGINERSIN",
+  },
+  "ENGINERSIN": {
+   "qty": 139,
+   "entry": 330.0,
    "stop": 294.07,
-   "est_price": 325.65,
-   "est_qty": 158,
+   "entry_date": "2026-12-22",
    "industry": "Construction",
-   "info": "RS 25.4%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
- ],
- "pending_sells": {
-  "APOLLOTYRE": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-21"
+ "pending_buys": [],
+ "pending_sells": {
+  "PIDILITIND": "close < 10 & 20 EMA",
+  "POWERINDIA": "close < 10 & 20 EMA"
+ },
+ "last_date": "2026-12-22"
 }

@@ -1,0 +1,3 @@
+book,action,symbol,qty,stop,note
+wedgepop,SELL,PIDILITIND,8,,close < 10 & 20 EMA
+wedgepop,SELL,POWERINDIA,2,,close < 10 & 20 EMA
