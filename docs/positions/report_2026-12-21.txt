@@ -1,0 +1,51 @@
+PAPER TRADING  -  data up to 2026-12-21
+================================================================
+Breadth: 20 DMA 37.8% | 50 DMA 50.8% | 200 DMA 47.3%
+Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadth filter
+
+--- PIVOT BREAKOUT + VCP: equity Rs 506,520  (+1.3% since start)  cash Rs 39,734
+  No orders for tomorrow.
+  Open positions: 10
+    ABDL            52 @    784.25 (2026-11-17)  now    784.35   +0.0%  stop    690.14  50 EMA    776.63
+    CPPLUS           9 @   4535.80 (2026-12-09)  now   4319.90   -4.8%  stop   3981.65  50 EMA   4152.65
+    CRAFTSMAN        3 @  11838.00 (2026-11-20)  now  13025.00  +10.0%  stop  10498.40  50 EMA  11841.10
+    CUPID           99 @    388.90 (2026-11-13)  now    431.70  +11.0%  stop    338.62  50 EMA    384.35
+    HONASA          84 @    495.65 (2026-11-13)  now    559.85  +13.0%  stop    436.17  50 EMA    510.68
+    ICICIBANK       25 @   1639.00 (2026-11-23)  now   1624.40   -0.9%  stop   1443.20  50 EMA   1561.09
+    NYKAA          149 @    382.15 (2026-12-10)  now    383.65   +0.4%  stop    347.55  50 EMA    358.03
+    SANSERA         10 @   4890.00 (2026-12-01)  now   5270.60   +7.8%  stop   4400.88  50 EMA   4758.33
+    SYRMA           38 @   1536.53 (2026-11-30)  now   1663.00   +8.2%  stop   1406.97  50 SMA   1572.48
+    WELSPUNLIV     162 @    267.00 (2026-11-23)  now    275.35   +3.1%  stop    236.53  50 EMA    259.92
+  Closed trades: 3, won 0%, P&L Rs -13,664
+
+--- POSITIONAL: equity Rs 550,648  (+10.1% since start)  cash Rs 149,835
+  No orders for tomorrow.
+  Open positions: 9
+    ATHERENERG      25 @   1818.00 (2026-11-05)  now   2205.00  +21.3%  stop   1619.20  50 EMA   1863.18
+    ENGINERSIN     126 @    304.20 (2026-11-05)  now    325.65   +7.1%  stop    264.75  50 EMA    295.01
+    GLENMARK        14 @   2538.00 (2026-11-05)  now   3290.00  +29.6%  stop   2204.14  50 EMA   2751.40
+    LAURUSLABS      17 @   2328.30 (2026-11-05)  now   2690.60  +15.6%  stop   2044.94  50 EMA   2424.28
+    NAVINFLUOR       4 @   8890.00 (2026-11-05)  now  11736.00  +32.0%  stop   7730.80  50 EMA  10144.89
+    PPLPHARMA      158 @    240.80 (2026-11-05)  now    269.74  +12.0%  stop    209.23  50 EMA    240.08
+    SONACOMS        44 @    900.00 (2026-11-05)  now    985.00   +9.4%  stop    786.46  50 EMA    909.12
+    TECHM           40 @    907.00 (2026-11-05)  now    952.50   +5.0%  stop    784.52  50 EMA    895.79
+    WELSPUNLIV     152 @    265.62 (2026-11-05)  now    275.35   +3.7%  stop    232.82  50 EMA    259.92
+  Closed trades: 1, won 0%, P&L Rs -715
+
+--- WEDGE POP: equity Rs 501,484  (+0.3% since start)  cash Rs 3,559
+  SELL APOLLOTYRE x 169 at tomorrow's open  (close < 10 & 20 EMA)
+  BUY  ENGINERSIN x ~158 at tomorrow's open (close 325.65), stop 294.07  [Construction, RS 25.4%, Wedge Pop]
+  Open positions: 10
+    APOLLOTYRE     169 @    435.70 (2026-12-11)  now    432.75   -0.7%  stop    407.95  10 & 20 EMA    433.05
+    BELRISE        303 @    243.50 (2026-12-17)  now    279.67  +14.9%  stop    230.34  10 & 20 EMA    241.85
+    BHEL           160 @    449.50 (2026-12-17)  now    452.40   +0.6%  stop    419.19  10 & 20 EMA    438.08
+    FSL            265 @    287.65 (2026-12-04)  now    299.00   +3.9%  stop    270.64  10 & 20 EMA    292.02
+    HAL              9 @   5090.00 (2026-11-30)  now   5762.50  +13.2%  stop   4718.69  10 & 20 EMA   5379.76
+    LODHA           44 @   1255.60 (2026-12-15)  now   1250.00   -0.4%  stop   1141.76  10 & 20 EMA   1221.96
+    MGL              1 @   1117.80 (2026-12-15)  now   1119.30   +0.1%  stop   1040.07  10 & 20 EMA   1097.08
+    PIDILITIND       8 @   1602.00 (2026-12-11)  now   1598.60   -0.2%  stop   1525.34  10 & 20 EMA   1593.90
+    POWERINDIA       2 @  32330.00 (2026-12-18)  now  31860.00   -1.5%  stop  29919.65  10 & 20 EMA  31226.93
+    SONACOMS         4 @    918.90 (2026-12-01)  now    985.00   +7.2%  stop    842.52  10 & 20 EMA    960.20
+  Closed trades: 19, won 21%, P&L Rs -16,596
+
+TOTAL: Rs 1,558,652 on Rs 1,500,000  (+3.9%)
