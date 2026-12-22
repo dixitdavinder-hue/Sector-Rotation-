@@ -32,13 +32,14 @@ Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadt
     WELSPUNLIV     152 @    265.62 (2026-11-05)  now    275.35   +3.7%  stop    232.82  50 EMA    259.92
   Closed trades: 1, won 0%, P&L Rs -715
 
---- WEDGE POP: equity Rs 501,484  (+0.3% since start)  cash Rs 3,559
-  SELL APOLLOTYRE x 169 at tomorrow's open  (close < 10 & 20 EMA)
-  BUY  ENGINERSIN x ~158 at tomorrow's open (close 325.65), stop 294.07  [Construction, RS 25.4%, Wedge Pop]
+--- WEDGE POP: equity Rs 500,599  (+0.1% since start)  cash Rs 30,544
+  SELL PIDILITIND x 8 at tomorrow's open  (close < 10 & 20 EMA)
+  SELL POWERINDIA x 2 at tomorrow's open  (close < 10 & 20 EMA)
+  BUY  CANFINHOME x ~96 at tomorrow's open (close 780.15), stop 735.21  [Financial Services, RS 1.1%, Wedge Pop]
   Open positions: 10
-    APOLLOTYRE     169 @    435.70 (2026-12-11)  now    432.75   -0.7%  stop    407.95  10 & 20 EMA    433.05
     BELRISE        303 @    243.50 (2026-12-17)  now    279.67  +14.9%  stop    230.34  10 & 20 EMA    241.85
     BHEL           160 @    449.50 (2026-12-17)  now    452.40   +0.6%  stop    419.19  10 & 20 EMA    438.08
+    ENGINERSIN     139 @    330.00 (2026-12-22)  now    325.65   -1.3%  stop    294.07  10 & 20 EMA    304.63
     FSL            265 @    287.65 (2026-12-04)  now    299.00   +3.9%  stop    270.64  10 & 20 EMA    292.02
     HAL              9 @   5090.00 (2026-11-30)  now   5762.50  +13.2%  stop   4718.69  10 & 20 EMA   5379.76
     LODHA           44 @   1255.60 (2026-12-15)  now   1250.00   -0.4%  stop   1141.76  10 & 20 EMA   1221.96
@@ -46,6 +47,6 @@ Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadt
     PIDILITIND       8 @   1602.00 (2026-12-11)  now   1598.60   -0.2%  stop   1525.34  10 & 20 EMA   1593.90
     POWERINDIA       2 @  32330.00 (2026-12-18)  now  31860.00   -1.5%  stop  29919.65  10 & 20 EMA  31226.93
     SONACOMS         4 @    918.90 (2026-12-01)  now    985.00   +7.2%  stop    842.52  10 & 20 EMA    960.20
-  Closed trades: 19, won 21%, P&L Rs -16,596
+  Closed trades: 20, won 20%, P&L Rs -17,430
 
-TOTAL: Rs 1,558,652 on Rs 1,500,000  (+3.9%)
+TOTAL: Rs 1,557,767 on Rs 1,500,000  (+3.9%)

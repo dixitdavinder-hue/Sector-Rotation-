@@ -93,7 +93,18 @@
    "setup": "wp"
   }
  },
- "pending_buys": [],
+ "pending_buys": [
+  {
+   "symbol": "CANFINHOME",
+   "stop": 735.21,
+   "est_price": 780.15,
+   "est_qty": 96,
+   "industry": "Financial Services",
+   "info": "RS 1.1%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  }
+ ],
  "pending_sells": {
   "PIDILITIND": "close < 10 & 20 EMA",
   "POWERINDIA": "close < 10 & 20 EMA"
