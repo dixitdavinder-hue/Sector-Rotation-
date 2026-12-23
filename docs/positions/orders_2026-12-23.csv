@@ -1,0 +1,3 @@
+book,action,symbol,qty,stop,note
+wedgepop,SELL,CANFINHOME,99,,close < 10 & 20 EMA
+wedgepop,BUY,PHOENIXLTD,32,2154.57,skip if it opens at/below 2154.57

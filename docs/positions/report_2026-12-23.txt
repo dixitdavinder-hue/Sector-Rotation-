@@ -1,0 +1,50 @@
+PAPER TRADING  -  data up to 2026-12-23
+================================================================
+Breadth: 20 DMA 32.0% | 50 DMA 46.8% | 200 DMA 45.8%
+Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadth filter
+
+--- PIVOT BREAKOUT + VCP: equity Rs 511,315  (+2.3% since start)  cash Rs 39,734
+  No orders for tomorrow.
+  Open positions: 10
+    ABDL            52 @    784.25 (2026-11-17)  now    841.30   +7.3%  stop    690.14  50 EMA    780.27
+    CPPLUS           9 @   4535.80 (2026-12-09)  now   4434.00   -2.2%  stop   3981.65  50 EMA   4165.27
+    CRAFTSMAN        3 @  11838.00 (2026-11-20)  now  13280.00  +12.2%  stop  10498.40  50 EMA  11947.60
+    CUPID           99 @    388.90 (2026-11-13)  now    408.25   +5.0%  stop    338.62  50 EMA    385.99
+    HONASA          84 @    495.65 (2026-11-13)  now    576.35  +16.3%  stop    436.17  50 EMA    515.47
+    ICICIBANK       25 @   1639.00 (2026-11-23)  now   1632.10   -0.4%  stop   1443.20  50 EMA   1566.09
+    NYKAA          149 @    382.15 (2026-12-10)  now    377.75   -1.2%  stop    347.55  50 EMA    359.71
+    SANSERA         10 @   4890.00 (2026-12-01)  now   5347.70   +9.4%  stop   4400.88  50 EMA   4798.83
+    SYRMA           38 @   1536.53 (2026-11-30)  now   1698.00  +10.5%  stop   1406.97  50 SMA   1572.23
+    WELSPUNLIV     162 @    267.00 (2026-11-23)  now    272.65   +2.1%  stop    236.53  50 EMA    260.46
+  Closed trades: 3, won 0%, P&L Rs -13,664
+
+--- POSITIONAL: equity Rs 551,755  (+10.4% since start)  cash Rs 149,835
+  No orders for tomorrow.
+  Open positions: 9
+    ATHERENERG      25 @   1818.00 (2026-11-05)  now   2159.90  +18.8%  stop   1619.20  50 EMA   1886.00
+    ENGINERSIN     126 @    304.20 (2026-11-05)  now    324.70   +6.7%  stop    264.75  50 EMA    297.41
+    GLENMARK        14 @   2538.00 (2026-11-05)  now   3329.30  +31.2%  stop   2204.14  50 EMA   2795.89
+    LAURUSLABS      17 @   2328.30 (2026-11-05)  now   2881.30  +23.8%  stop   2044.94  50 EMA   2458.62
+    NAVINFLUOR       4 @   8890.00 (2026-11-05)  now  11778.00  +32.5%  stop   7730.80  50 EMA  10265.12
+    PPLPHARMA      158 @    240.80 (2026-11-05)  now    271.09  +12.6%  stop    209.23  50 EMA    242.56
+    SONACOMS        44 @    900.00 (2026-11-05)  now    978.80   +8.8%  stop    786.46  50 EMA    914.00
+    TECHM           40 @    907.00 (2026-11-05)  now    924.10   +1.9%  stop    784.52  50 EMA    898.97
+    WELSPUNLIV     152 @    265.62 (2026-11-05)  now    272.65   +2.6%  stop    232.82  50 EMA    260.46
+  Closed trades: 1, won 0%, P&L Rs -715
+
+--- WEDGE POP: equity Rs 498,960  (-0.2% since start)  cash Rs 29,849
+  SELL CANFINHOME x 99 at tomorrow's open  (close < 10 & 20 EMA)
+  BUY  PHOENIXLTD x ~32 at tomorrow's open (close 2300.0), stop 2154.57  [Realty, RS 21.1%, Wedge Pop]
+  Open positions: 9
+    BELRISE        303 @    243.50 (2026-12-17)  now    284.75  +16.9%  stop    230.34  10 & 20 EMA    249.12
+    BHEL           160 @    449.50 (2026-12-17)  now    452.50   +0.7%  stop    419.19  10 & 20 EMA    440.27
+    CANFINHOME      99 @    755.60 (2026-12-23)  now    749.50   -0.8%  stop    735.21  10 & 20 EMA    760.15
+    ENGINERSIN     139 @    330.00 (2026-12-22)  now    324.70   -1.6%  stop    294.07  10 & 20 EMA    308.53
+    FSL            265 @    287.65 (2026-12-04)  now    300.45   +4.4%  stop    270.64  10 & 20 EMA    293.94
+    HAL              9 @   5090.00 (2026-11-30)  now   5727.00  +12.5%  stop   4718.69  10 & 20 EMA   5444.73
+    LODHA           44 @   1255.60 (2026-12-15)  now   1248.00   -0.6%  stop   1141.76  10 & 20 EMA   1228.04
+    MGL              1 @   1117.80 (2026-12-15)  now   1108.60   -0.8%  stop   1040.07  10 & 20 EMA   1099.70
+    SONACOMS         4 @    918.90 (2026-12-01)  now    978.80   +6.5%  stop    842.52  10 & 20 EMA    962.47
+  Closed trades: 22, won 18%, P&L Rs -20,802
+
+TOTAL: Rs 1,562,030 on Rs 1,500,000  (+4.1%)
