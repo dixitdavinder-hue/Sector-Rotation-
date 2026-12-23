@@ -4,11 +4,12 @@
 3,PSE,Improving,Improving,Improving,LIKELY TO OUTPERFORM - early,56.0,99.01,100.93,18,0.59,1.25,-9.88,-12.53,-8.0,Yes,
 4,Auto,Improving,Improving,Improving,LIKELY TO OUTPERFORM - early,55.4,99.29,100.53,37,0.42,-0.97,-5.39,-0.21,-0.68,Yes,
 5,Fin Services,Weakening,Weakening,Leading,Losing leadership - book/trim,55.2,101.11,99.83,228,0.47,-0.57,1.99,1.15,2.29,Yes,Yes
-6,Bank,Weakening,Leading,Leading,Losing leadership - book/trim,53.9,101.09,99.83,245,0.85,-1.75,2.13,2.6,3.98,Yes,Yes
-7,FMCG,Leading,Improving,Improving,OUTPERFORMING - strong,53.0,100.06,100.62,349,0.73,0.97,-2.7,-8.47,-5.53,Yes,Yes
-8,Realty,Weakening,Weakening,Leading,Losing leadership - book/trim,49.7,100.51,99.41,259,1.56,-0.13,0.56,7.98,5.49,Yes,Yes
-9,Infra,Improving,Improving,Improving,Watch - turning up,47.3,98.25,100.62,90,0.7,-3.42,-7.31,-9.01,-4.69,Yes,
-10,PSU Bank,Weakening,Weakening,Leading,Losing leadership - book/trim,46.3,100.73,99.47,223,1.16,-6.34,0.67,-1.33,0.77,Yes,Yes
-11,Energy,Improving,Improving,Improving,Watch - turning up,40.2,98.74,100.65,23,0.25,-1.79,-13.37,-16.91,-7.84,No,
-12,MNC,Lagging,Improving,Improving,UNDERPERFORMING - avoid,39.9,99.06,99.84,280,1.2,0.46,-12.71,-12.63,-6.48,Yes,Yes
-13,Metal,Improving,Improving,Improving,Watch - turning up,26.7,98.55,100.78,358,0.21,-5.77,-21.77,-18.51,-11.8,No,
+6,IT,Improving,Lagging,Lagging,Watch - turning up,54.3,99.41,100.04,108,0.52,5.45,3.98,12.93,-0.6,Yes,Yes
+7,Bank,Weakening,Leading,Leading,Losing leadership - book/trim,53.9,101.09,99.83,245,0.85,-1.75,2.13,2.6,3.98,Yes,Yes
+8,FMCG,Leading,Improving,Improving,OUTPERFORMING - strong,53.0,100.06,100.62,349,0.73,0.97,-2.7,-8.47,-5.53,Yes,Yes
+9,Realty,Weakening,Weakening,Leading,Losing leadership - book/trim,49.7,100.51,99.41,259,1.56,-0.13,0.56,7.98,5.49,Yes,Yes
+10,Infra,Improving,Improving,Improving,Watch - turning up,47.3,98.25,100.62,90,0.7,-3.42,-7.31,-9.01,-4.69,Yes,
+11,PSU Bank,Weakening,Weakening,Leading,Losing leadership - book/trim,46.3,100.73,99.47,223,1.16,-6.34,0.67,-1.33,0.77,Yes,Yes
+12,Energy,Improving,Improving,Improving,Watch - turning up,40.2,98.74,100.65,23,0.25,-1.79,-13.37,-16.91,-7.84,No,
+13,MNC,Lagging,Improving,Improving,UNDERPERFORMING - avoid,39.9,99.06,99.84,280,1.2,0.46,-12.71,-12.63,-6.48,Yes,Yes
+14,Metal,Improving,Improving,Improving,Watch - turning up,26.7,98.55,100.78,358,0.21,-5.77,-21.77,-18.51,-11.8,No,
