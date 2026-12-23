@@ -35,6 +35,7 @@ Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadt
 --- WEDGE POP: equity Rs 499,965  (-0.0% since start)  cash Rs 30,544
   SELL PIDILITIND x 8 at tomorrow's open  (close < 10 & 20 EMA)
   SELL POWERINDIA x 2 at tomorrow's open  (close < 10 & 20 EMA)
+  BUY  CANFINHOME x ~96 at tomorrow's open (close 780.15), stop 735.21  [Financial Services, RS 1.1%, Wedge Pop]
   Open positions: 10
     BELRISE        303 @    243.50 (2026-12-17)  now    278.84  +14.5%  stop    230.34  10 & 20 EMA    245.37
     BHEL           160 @    449.50 (2026-12-17)  now    447.55   -0.4%  stop    419.19  10 & 20 EMA    438.98
