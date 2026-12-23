@@ -32,21 +32,19 @@ Pivot breakout filter: OFF | Positional filter: OFF | VCP + Wedge Pop: no breadt
     WELSPUNLIV     152 @    265.62 (2026-11-05)  now    261.20   -1.7%  stop    232.82  50 EMA    259.97
   Closed trades: 1, won 0%, P&L Rs -715
 
---- WEDGE POP: equity Rs 499,965  (-0.0% since start)  cash Rs 30,544
-  SELL PIDILITIND x 8 at tomorrow's open  (close < 10 & 20 EMA)
-  SELL POWERINDIA x 2 at tomorrow's open  (close < 10 & 20 EMA)
-  BUY  CANFINHOME x ~96 at tomorrow's open (close 780.15), stop 735.21  [Financial Services, RS 1.1%, Wedge Pop]
-  Open positions: 10
+--- WEDGE POP: equity Rs 499,346  (-0.1% since start)  cash Rs 29,849
+  SELL CANFINHOME x 99 at tomorrow's open  (close < 10 & 20 EMA)
+  BUY  PHOENIXLTD x ~32 at tomorrow's open (close 2300.0), stop 2154.57  [Realty, RS 21.1%, Wedge Pop]
+  Open positions: 9
     BELRISE        303 @    243.50 (2026-12-17)  now    278.84  +14.5%  stop    230.34  10 & 20 EMA    245.37
     BHEL           160 @    449.50 (2026-12-17)  now    447.55   -0.4%  stop    419.19  10 & 20 EMA    438.98
+    CANFINHOME      99 @    755.60 (2026-12-23)  now    754.75   -0.1%  stop    735.21  10 & 20 EMA    762.52
     ENGINERSIN     139 @    330.00 (2026-12-22)  now    327.70   -0.7%  stop    294.07  10 & 20 EMA    306.83
     FSL            265 @    287.65 (2026-12-04)  now    304.90   +6.0%  stop    270.64  10 & 20 EMA    293.25
     HAL              9 @   5090.00 (2026-11-30)  now   5750.00  +13.0%  stop   4718.69  10 & 20 EMA   5415.02
     LODHA           44 @   1255.60 (2026-12-15)  now   1263.70   +0.6%  stop   1141.76  10 & 20 EMA   1225.93
     MGL              1 @   1117.80 (2026-12-15)  now   1114.80   -0.3%  stop   1040.07  10 & 20 EMA   1098.77
-    PIDILITIND       8 @   1602.00 (2026-12-11)  now   1580.50   -1.3%  stop   1525.34  10 & 20 EMA   1592.63
-    POWERINDIA       2 @  32330.00 (2026-12-18)  now  31000.00   -4.1%  stop  29919.65  10 & 20 EMA  31205.32
     SONACOMS         4 @    918.90 (2026-12-01)  now    965.95   +5.1%  stop    842.52  10 & 20 EMA    960.75
-  Closed trades: 20, won 20%, P&L Rs -17,430
+  Closed trades: 22, won 18%, P&L Rs -20,802
 
-TOTAL: Rs 1,553,120 on Rs 1,500,000  (+3.5%)
+TOTAL: Rs 1,552,502 on Rs 1,500,000  (+3.5%)
