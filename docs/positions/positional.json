@@ -70,6 +70,8 @@
   }
  },
  "pending_buys": [],
- "pending_sells": {},
- "last_date": "2026-12-23"
+ "pending_sells": {
+  "TECHM": "close < 50 EMA"
+ },
+ "last_date": "2026-12-24"
 }

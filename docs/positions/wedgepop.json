@@ -1,5 +1,5 @@
 {
- "cash": 29849.180831893973,
+ "cash": 31044.974831893982,
  "start_capital": 500000,
  "positions": {
   "HAL": {
@@ -74,30 +74,31 @@
    "rule": "wedge",
    "setup": "wp"
   },
-  "CANFINHOME": {
-   "qty": 99,
-   "entry": 755.6,
-   "stop": 735.21,
-   "entry_date": "2026-12-23",
-   "industry": "Financial Services",
+  "PHOENIXLTD": {
+   "qty": 32,
+   "entry": 2283.0,
+   "stop": 2154.57,
+   "entry_date": "2026-12-24",
+   "industry": "Realty",
    "rule": "wedge",
    "setup": "wp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "PHOENIXLTD",
-   "stop": 2154.57,
-   "est_price": 2300.0,
-   "est_qty": 32,
-   "industry": "Realty",
-   "info": "RS 21.1%, Wedge Pop",
+   "symbol": "LICHSGFIN",
+   "stop": 526.01,
+   "est_price": 572.0,
+   "est_qty": 108,
+   "industry": "Financial Services",
+   "info": "RS 3.7%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
  ],
  "pending_sells": {
-  "CANFINHOME": "close < 10 & 20 EMA"
+  "FSL": "close < 10 & 20 EMA",
+  "LODHA": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-23"
+ "last_date": "2026-12-24"
 }
