@@ -1,3 +1,5 @@
 book,action,symbol,qty,stop,note
-wedgepop,SELL,CANFINHOME,99,,close < 10 & 20 EMA
-wedgepop,BUY,PHOENIXLTD,32,2154.57,skip if it opens at/below 2154.57
+positional,SELL,TECHM,40,,close < 50 EMA
+wedgepop,SELL,FSL,265,,close < 10 & 20 EMA
+wedgepop,SELL,LODHA,44,,close < 10 & 20 EMA
+wedgepop,BUY,LICHSGFIN,108,526.01,skip if it opens at/below 526.01
