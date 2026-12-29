@@ -1,0 +1,4 @@
+book,action,symbol,qty,stop,note
+pivot,SELL,CUPID,99,,close < 50 EMA
+wedgepop,BUY,UNOMINDA,53,1308.92,skip if it opens at/below 1308.92
+wedgepop,BUY,IGL,171,142.81,skip if it opens at/below 142.81

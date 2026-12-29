@@ -1,2 +1,3 @@
 book,symbol,entry_date,exit_date,qty,entry,exit,pnl,ret_pct,reason
 positional,TVSMOTOR,2026-11-05,2026-12-11,8,4390.0,4318.1,-715,-1.64,close < 50 EMA
+positional,TECHM,2026-11-05,2026-12-28,40,907.0,894.3,-652,-1.4,close < 50 EMA

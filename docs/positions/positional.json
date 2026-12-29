@@ -1,5 +1,5 @@
 {
- "cash": 149835.0252796875,
+ "cash": 185535.48079238282,
  "start_capital": 500000,
  "positions": {
   "ATHERENERG": {
@@ -51,16 +51,6 @@
    "entry_date": "2026-11-05",
    "industry": "Automobile and Auto Components"
   },
-  "TECHM": {
-   "qty": 40,
-   "entry": 907.0,
-   "stop": 784.52,
-   "entry_date": "2026-11-05",
-   "industry": "Information Technology",
-   "ca": [
-    "2026-11-30"
-   ]
-  },
   "WELSPUNLIV": {
    "qty": 152,
    "entry": 265.62,
@@ -70,8 +60,6 @@
   }
  },
  "pending_buys": [],
- "pending_sells": {
-  "TECHM": "close < 50 EMA"
- },
- "last_date": "2026-12-24"
+ "pending_sells": {},
+ "last_date": "2026-12-28"
 }

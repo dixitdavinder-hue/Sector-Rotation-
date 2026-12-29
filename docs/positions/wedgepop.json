@@ -1,5 +1,5 @@
 {
- "cash": 31044.974831893982,
+ "cash": 99278.5687176972,
  "start_capital": 500000,
  "positions": {
   "HAL": {
@@ -17,24 +17,6 @@
    "stop": 842.52,
    "entry_date": "2026-12-01",
    "industry": "Automobile and Auto Components",
-   "rule": "wedge",
-   "setup": "wp"
-  },
-  "FSL": {
-   "qty": 265,
-   "entry": 287.65,
-   "stop": 270.64,
-   "entry_date": "2026-12-04",
-   "industry": "Services",
-   "rule": "wedge",
-   "setup": "wp"
-  },
-  "LODHA": {
-   "qty": 44,
-   "entry": 1255.6,
-   "stop": 1141.76,
-   "entry_date": "2026-12-15",
-   "industry": "Realty",
    "rule": "wedge",
    "setup": "wp"
   },
@@ -82,23 +64,39 @@
    "industry": "Realty",
    "rule": "wedge",
    "setup": "wp"
+  },
+  "LICHSGFIN": {
+   "qty": 107,
+   "entry": 572.25,
+   "stop": 526.01,
+   "entry_date": "2026-12-28",
+   "industry": "Financial Services",
+   "rule": "wedge",
+   "setup": "wp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "LICHSGFIN",
-   "stop": 526.01,
-   "est_price": 572.0,
-   "est_qty": 108,
-   "industry": "Financial Services",
-   "info": "RS 3.7%, Wedge Pop",
+   "symbol": "UNOMINDA",
+   "stop": 1308.92,
+   "est_price": 1390.0,
+   "est_qty": 53,
+   "industry": "Automobile and Auto Components",
+   "info": "RS 16.8%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  },
+  {
+   "symbol": "IGL",
+   "stop": 142.81,
+   "est_price": 148.18,
+   "est_qty": 171,
+   "industry": "Oil Gas & Consumable Fuels",
+   "info": "RS 5.0%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
  ],
- "pending_sells": {
-  "FSL": "close < 10 & 20 EMA",
-  "LODHA": "close < 10 & 20 EMA"
- },
- "last_date": "2026-12-24"
+ "pending_sells": {},
+ "last_date": "2026-12-28"
 }
