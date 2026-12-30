@@ -542,6 +542,7 @@ CERA,Consumer Durables
 CHALET,Consumer Services
 DCBBANK,Financial Services
 DATAMATICS,Information Technology
+DHOOTTRANS,Automobile and Auto Components
 DIACABS,Capital Goods
 DBL,Construction
 DUMMYINXGN,Construction
@@ -586,7 +587,6 @@ HCC,Construction
 IFBIND,Consumer Durables
 IIFLCAPS,Financial Services
 INDGN,Healthcare
-INDIAGLYCO,Fast Moving Consumer Goods
 IMFA,Metals & Mining
 INDIGOPNTS,Consumer Durables
 ICIL,Textiles
@@ -627,6 +627,7 @@ MARKSANS,Healthcare
 MASTEK,Information Technology
 MEDPLUS,Consumer Services
 METROPOLIS,Healthcare
+MILKYMIST,Fast Moving Consumer Goods
 MIDHANI,Capital Goods
 BECTORFOOD,Fast Moving Consumer Goods
 NEOGEN,Chemicals
