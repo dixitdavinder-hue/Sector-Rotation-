@@ -1,0 +1,5 @@
+book,action,symbol,qty,stop,note
+wedgepop,SELL,HAL,9,,close < 10 & 20 EMA
+wedgepop,SELL,LICHSGFIN,107,,close < 10 & 20 EMA
+wedgepop,BUY,EMAMILTD,128,394.02,skip if it opens at/below 394.02
+wedgepop,BUY,IREDA,453,108.32,skip if it opens at/below 108.32

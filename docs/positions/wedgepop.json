@@ -1,5 +1,5 @@
 {
- "cash": 99278.5687176972,
+ "cash": 71.7724126434914,
  "start_capital": 500000,
  "positions": {
   "HAL": {
@@ -73,30 +73,51 @@
    "industry": "Financial Services",
    "rule": "wedge",
    "setup": "wp"
+  },
+  "UNOMINDA": {
+   "qty": 53,
+   "entry": 1390.0,
+   "stop": 1308.92,
+   "entry_date": "2026-12-29",
+   "industry": "Automobile and Auto Components",
+   "rule": "wedge",
+   "setup": "wp"
+  },
+  "IGL": {
+   "qty": 171,
+   "entry": 148.18,
+   "stop": 142.81,
+   "entry_date": "2026-12-29",
+   "industry": "Oil Gas & Consumable Fuels",
+   "rule": "wedge",
+   "setup": "wp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "UNOMINDA",
-   "stop": 1308.92,
-   "est_price": 1390.0,
-   "est_qty": 53,
-   "industry": "Automobile and Auto Components",
-   "info": "RS 16.8%, Wedge Pop",
+   "symbol": "EMAMILTD",
+   "stop": 394.02,
+   "est_price": 432.8,
+   "est_qty": 128,
+   "industry": "Fast Moving Consumer Goods",
+   "info": "RS 14.2%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   },
   {
-   "symbol": "IGL",
-   "stop": 142.81,
-   "est_price": 148.18,
-   "est_qty": 171,
-   "industry": "Oil Gas & Consumable Fuels",
-   "info": "RS 5.0%, Wedge Pop",
+   "symbol": "IREDA",
+   "stop": 108.32,
+   "est_price": 117.85,
+   "est_qty": 453,
+   "industry": "Financial Services",
+   "info": "RS 9.0%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
  ],
- "pending_sells": {},
- "last_date": "2026-12-28"
+ "pending_sells": {
+  "HAL": "close < 10 & 20 EMA",
+  "LICHSGFIN": "close < 10 & 20 EMA"
+ },
+ "last_date": "2026-12-29"
 }

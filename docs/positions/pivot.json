@@ -1,16 +1,7 @@
 {
- "cash": 39733.51550671883,
+ "cash": 76981.86950671882,
  "start_capital": 500000,
  "positions": {
-  "CUPID": {
-   "qty": 99,
-   "entry": 388.9,
-   "stop": 338.62,
-   "entry_date": "2026-11-13",
-   "industry": "Fast Moving Consumer Goods",
-   "rule": "ema50",
-   "setup": "pivot"
-  },
   "HONASA": {
    "qty": 84,
    "entry": 495.65,
@@ -94,8 +85,6 @@
   }
  },
  "pending_buys": [],
- "pending_sells": {
-  "CUPID": "close < 50 EMA"
- },
- "last_date": "2026-12-28"
+ "pending_sells": {},
+ "last_date": "2026-12-29"
 }
