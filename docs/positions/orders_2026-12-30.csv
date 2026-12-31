@@ -1,0 +1,8 @@
+book,action,symbol,qty,stop,note
+wedgepop,SELL,MGL,1,,close < 10 & 20 EMA
+wedgepop,SELL,BHEL,160,,close < 10 & 20 EMA
+wedgepop,SELL,IREDA,376,,close < 10 & 20 EMA
+wedgepop,BUY,INDHOTEL,52,814.9,skip if it opens at/below 814.9
+wedgepop,BUY,TRENT,22,3150.47,skip if it opens at/below 3150.47
+wedgepop,BUY,GLAND,4,3285.49,skip if it opens at/below 3285.49
+wedgepop,BUY,KFINTECH,2,951.37,skip if it opens at/below 951.37

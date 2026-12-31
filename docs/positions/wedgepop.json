@@ -1,16 +1,7 @@
 {
- "cash": 71.7724126434914,
+ "cash": 24439.26701965766,
  "start_capital": 500000,
  "positions": {
-  "HAL": {
-   "qty": 9,
-   "entry": 5090.0,
-   "stop": 4718.69,
-   "entry_date": "2026-11-30",
-   "industry": "Capital Goods",
-   "rule": "wedge",
-   "setup": "wp"
-  },
   "SONACOMS": {
    "qty": 4,
    "entry": 918.9,
@@ -65,15 +56,6 @@
    "rule": "wedge",
    "setup": "wp"
   },
-  "LICHSGFIN": {
-   "qty": 107,
-   "entry": 572.25,
-   "stop": 526.01,
-   "entry_date": "2026-12-28",
-   "industry": "Financial Services",
-   "rule": "wedge",
-   "setup": "wp"
-  },
   "UNOMINDA": {
    "qty": 53,
    "entry": 1390.0,
@@ -83,41 +65,71 @@
    "rule": "wedge",
    "setup": "wp"
   },
-  "IGL": {
-   "qty": 171,
-   "entry": 148.18,
-   "stop": 142.81,
-   "entry_date": "2026-12-29",
-   "industry": "Oil Gas & Consumable Fuels",
+  "EMAMILTD": {
+   "qty": 151,
+   "entry": 426.9,
+   "stop": 394.02,
+   "entry_date": "2026-12-30",
+   "industry": "Fast Moving Consumer Goods",
+   "rule": "wedge",
+   "setup": "wp"
+  },
+  "IREDA": {
+   "qty": 376,
+   "entry": 117.0,
+   "stop": 108.32,
+   "entry_date": "2026-12-30",
+   "industry": "Financial Services",
    "rule": "wedge",
    "setup": "wp"
   }
  },
  "pending_buys": [
   {
-   "symbol": "EMAMILTD",
-   "stop": 394.02,
-   "est_price": 432.8,
-   "est_qty": 128,
-   "industry": "Fast Moving Consumer Goods",
-   "info": "RS 14.2%, Wedge Pop",
+   "symbol": "INDHOTEL",
+   "stop": 814.9,
+   "est_price": 907.0,
+   "est_qty": 52,
+   "industry": "Consumer Services",
+   "info": "RS 28.2%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   },
   {
-   "symbol": "IREDA",
-   "stop": 108.32,
-   "est_price": 117.85,
-   "est_qty": 453,
+   "symbol": "TRENT",
+   "stop": 3150.47,
+   "est_price": 3309.5,
+   "est_qty": 22,
+   "industry": "Consumer Services",
+   "info": "RS 27.4%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  },
+  {
+   "symbol": "GLAND",
+   "stop": 3285.49,
+   "est_price": 3370.9,
+   "est_qty": 4,
+   "industry": "Healthcare",
+   "info": "RS 19.0%, Wedge Pop",
+   "rule": "wedge",
+   "setup": "wp"
+  },
+  {
+   "symbol": "KFINTECH",
+   "stop": 951.37,
+   "est_price": 1000.2,
+   "est_qty": 2,
    "industry": "Financial Services",
-   "info": "RS 9.0%, Wedge Pop",
+   "info": "RS 16.0%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
  ],
  "pending_sells": {
-  "HAL": "close < 10 & 20 EMA",
-  "LICHSGFIN": "close < 10 & 20 EMA"
+  "MGL": "close < 10 & 20 EMA",
+  "BHEL": "close < 10 & 20 EMA",
+  "IREDA": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-29"
+ "last_date": "2026-12-30"
 }
