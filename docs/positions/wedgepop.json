@@ -1,5 +1,5 @@
 {
- "cash": 24439.26701965766,
+ "cash": 776.6751799359881,
  "start_capital": 500000,
  "positions": {
   "SONACOMS": {
@@ -11,30 +11,12 @@
    "rule": "wedge",
    "setup": "wp"
   },
-  "MGL": {
-   "qty": 1,
-   "entry": 1117.8,
-   "stop": 1040.07,
-   "entry_date": "2026-12-15",
-   "industry": "Oil Gas & Consumable Fuels",
-   "rule": "wedge",
-   "setup": "wp"
-  },
   "BELRISE": {
    "qty": 303,
    "entry": 243.5,
    "stop": 230.34,
    "entry_date": "2026-12-17",
    "industry": "Automobile and Auto Components",
-   "rule": "wedge",
-   "setup": "wp"
-  },
-  "BHEL": {
-   "qty": 160,
-   "entry": 449.5,
-   "stop": 419.19,
-   "entry_date": "2026-12-17",
-   "industry": "Capital Goods",
    "rule": "wedge",
    "setup": "wp"
   },
@@ -74,62 +56,35 @@
    "rule": "wedge",
    "setup": "wp"
   },
-  "IREDA": {
-   "qty": 376,
-   "entry": 117.0,
-   "stop": 108.32,
-   "entry_date": "2026-12-30",
-   "industry": "Financial Services",
-   "rule": "wedge",
-   "setup": "wp"
-  }
- },
- "pending_buys": [
-  {
-   "symbol": "INDHOTEL",
+  "INDHOTEL": {
+   "qty": 51,
+   "entry": 909.85,
    "stop": 814.9,
-   "est_price": 907.0,
-   "est_qty": 52,
+   "entry_date": "2026-12-31",
    "industry": "Consumer Services",
-   "info": "RS 28.2%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   },
-  {
-   "symbol": "TRENT",
+  "TRENT": {
+   "qty": 22,
+   "entry": 3322.2,
    "stop": 3150.47,
-   "est_price": 3309.5,
-   "est_qty": 22,
+   "entry_date": "2026-12-31",
    "industry": "Consumer Services",
-   "info": "RS 27.4%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   },
-  {
-   "symbol": "GLAND",
+  "GLAND": {
+   "qty": 5,
+   "entry": 3374.3,
    "stop": 3285.49,
-   "est_price": 3370.9,
-   "est_qty": 4,
+   "entry_date": "2026-12-31",
    "industry": "Healthcare",
-   "info": "RS 19.0%, Wedge Pop",
-   "rule": "wedge",
-   "setup": "wp"
-  },
-  {
-   "symbol": "KFINTECH",
-   "stop": 951.37,
-   "est_price": 1000.2,
-   "est_qty": 2,
-   "industry": "Financial Services",
-   "info": "RS 16.0%, Wedge Pop",
    "rule": "wedge",
    "setup": "wp"
   }
- ],
- "pending_sells": {
-  "MGL": "close < 10 & 20 EMA",
-  "BHEL": "close < 10 & 20 EMA",
-  "IREDA": "close < 10 & 20 EMA"
  },
- "last_date": "2026-12-30"
+ "pending_buys": [],
+ "pending_sells": {},
+ "last_date": "2026-12-31"
 }
